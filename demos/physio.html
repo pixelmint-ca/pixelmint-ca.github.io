@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harbourfront Physio &amp; Rehab — 1-on-1 Physiotherapy, Chiro &amp; RMT Toronto</title>
+  <meta name="description" content="True 45-minute 1-on-1 physiotherapy, chiropractic, and RMT on Queens Quay W, Toronto. Direct billing to all major Canadian insurers." />
+  <link rel="icon" type="image/jpeg" href="../assets/pixelmint-emblem.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo-bar.css" />
+  <style>
+    :root { --forest: #0f3d39; --mint: #10b981; --mist: #eefbf7; --ink: #0f172a; --muted: #475569; --border: #d1eee6; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Inter", sans-serif; color: var(--ink); background: #fff; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: "Outfit", sans-serif; line-height: 1.12; letter-spacing: -0.02em; margin-top: 0; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+
+    .nav { background: #fff; border-bottom: 1px solid #e2e8f0; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; min-height: 76px; gap: 20px; }
+    .logo { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--forest); }
+    .nav-links { display: flex; gap: 24px; font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 26px; border-radius: 999px; font-weight: 600; font-size: 0.92rem; border: 1px solid transparent; cursor: pointer; transition: transform 0.16s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-forest { background: var(--forest); color: #fff; }
+    .btn-mint { background: var(--mint); color: #fff; }
+
+    /* Curved Split Editorial Hero */
+    .hero { padding: 48px 0 64px; }
+    .hero-shell { background: var(--mist); border: 1px solid var(--border); border-radius: 32px; padding: 48px; display: grid; grid-template-columns: 0.96fr 1.04fr; gap: 44px; align-items: center; }
+    .pill { display: inline-block; background: #fff; border: 1px solid var(--border); color: var(--forest); font-size: 0.8rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(2.3rem, 4.3vw, 3.45rem); color: var(--forest); margin-bottom: 16px; }
+    .hero p { color: var(--muted); font-size: 1.04rem; margin: 0 0 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .photo-wrap { border-radius: 22px; overflow: hidden; box-shadow: 0 22px 48px -16px rgba(15, 61, 57, 0.22); }
+    .photo-wrap img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+
+    /* Insurance Strip */
+    .ins-strip { padding: 24px 0; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; text-align: center; font-size: 0.88rem; color: var(--muted); }
+    .ins-strip strong { color: var(--forest); margin: 0 12px; display: inline-block; }
+
+    .section { padding: 84px 0; }
+    .section-soft { background: var(--mist); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .kicker { display: inline-block; font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #059669; margin-bottom: 10px; }
+    .head { max-width: 680px; margin: 0 auto 42px; text-align: center; }
+    .head h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); color: var(--forest); margin-bottom: 10px; }
+    .head p { margin: 0; color: var(--muted); }
+
+    /* Conditions Grid */
+    .cond-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 26px; }
+    .card h3 { font-size: 1.15rem; color: var(--forest); margin-bottom: 8px; }
+    .card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+    /* 3-Phase Recovery */
+    .phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .phase { background: var(--forest); color: #d1fae5; border-radius: 20px; padding: 30px; }
+    .phase span { font-size: 0.76rem; font-weight: 800; letter-spacing: 0.1em; color: #6ee7b7; text-transform: uppercase; }
+    .phase h3 { color: #fff; font-size: 1.35rem; margin: 10px 0 8px; }
+    .phase p { margin: 0; font-size: 0.92rem; color: #ccfbf1; }
+
+    /* Rates + Booking */
+    .book-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 40px; align-items: start; }
+    details { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; }
+    summary { cursor: pointer; font-weight: 700; color: var(--forest); }
+    details p { margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }
+    .book-box { background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: 34px; box-shadow: 0 18px 40px -14px rgba(15, 61, 57, 0.12); }
+    .row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .row label { font-size: 0.84rem; font-weight: 600; color: var(--forest); }
+    .row input, .row select { padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; }
+    .msg { font-size: 0.88rem; font-weight: 600; color: var(--mint); margin-top: 10px; min-height: 1.2em; }
+    footer { background: var(--forest); color: #ccfbf1; padding: 36px 0; font-size: 0.88rem; }
+    .f-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 920px) { .hero-shell, .cond-grid, .phases, .book-grid { grid-template-columns: 1fr; } .hero-shell { padding: 28px; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="pm-demo-bar">
+    <div class="pm-demo-bar-inner">
+      <div class="pm-demo-left">
+        <span class="pm-demo-pill">Pixel Mint Live Demo · 08</span>
+        <span class="pm-demo-text">Toronto Physio, Chiro &amp; RMT Clinic Concept · 3-Phase Rehab Journey</span>
+      </div>
+      <div class="pm-demo-actions">
+        <a href="../index.html#showcase" class="pm-demo-back">← All 10 Toronto Demos</a>
+        <a href="https://wa.me/14165550199?text=Hi%20Pixel%20Mint!%20I%20saw%20the%20Harbourfront%20Physio%20demo%20and%20want%20a%20website%20quote." target="_blank" rel="noopener noreferrer" class="pm-demo-cta">Get Free Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Harbourfront Physio &amp; Rehab</a>
+      <nav class="nav-links">
+        <a href="#conditions">What We Treat</a>
+        <a href="#roadmap">3-Phase Plan</a>
+        <a href="#book">Book Online</a>
+      </nav>
+      <a href="#book" class="btn btn-forest">Book 1-on-1 Visit</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-shell">
+          <div>
+            <span class="pill">215 Queens Quay W · 6 Mins From Union Station</span>
+            <h1>True 1-on-1 Rehab That Fixes the Root Cause, Not Just the Ache.</h1>
+            <p>No rushing between curtained bays or leaving you hooked to a TENS machine for 20 minutes. Every Physiotherapy, Chiropractic, and RMT visit is dedicated hands-on care with direct billing to your benefits plan.</p>
+            <div class="cta-row">
+              <a href="#book" class="btn btn-forest">Book Initial Assessment</a>
+              <a href="tel:+14165550139" class="btn btn-mint">Call (416) 555-0139</a>
+            </div>
+          </div>
+          <div class="photo-wrap">
+            <img src="../assets/demo-physio-hero.jpg" alt="Sunlit Toronto physiotherapy and movement studio on Queens Quay" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ins-strip">
+      <div class="container">
+        Direct Electronic Billing Included:
+        <strong>Sun Life</strong><strong>Manulife</strong><strong>Canada Life</strong><strong>Green Shield</strong><strong>Desjardins</strong><strong>WSIB &amp; MVA</strong>
+      </div>
+    </div>
+
+    <section class="section" id="conditions">
+      <div class="container">
+        <div class="head">
+          <span class="kicker">Who We Help Daily</span>
+          <h2>Built for Active Torontonians &amp; Desk Workers Alike</h2>
+          <p>Whether you're training on the Martin Goodman Trail or spending 9 hours in a Bay Street office chair, we get you moving pain-free.</p>
+        </div>
+        <div class="cond-grid">
+          <div class="card"><h3>Desk Neck, Tension Headaches &amp; Lower Back</h3><p>Hands-on manual therapy, dry needling, and ergonomic strength resets that outlast a quick crack.</p></div>
+          <div class="card"><h3>Waterfront Runners &amp; Weekend Athletes</h3><p>Gait screening, knee/Achilles tendinopathy rehab, and return-to-run plans for Toronto Marathon prep.</p></div>
+          <div class="card"><h3>Post-Op ACL, Rotator Cuff &amp; Joint Rehab</h3><p>Structured, milestone-based recovery coordinated directly with your Ontario orthopaedic surgeon.</p></div>
+          <div class="card"><h3>Registered Massage Therapy (RMT)</h3><p>60- or 90-minute therapeutic deep tissue, sports flush, and prenatal massage with official RMT receipts.</p></div>
+          <div class="card"><h3>Chiropractic &amp; Shockwave Therapy</h3><p>Gentle joint mobilization, stubborn plantar fasciitis shockwave, and posture correction.</p></div>
+          <div class="card"><h3>Custom 3D Orthotics</h3><p>Biomechanical foot assessment and custom orthotics crafted for extended health benefits coverage.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="roadmap">
+      <div class="container">
+        <div class="head">
+          <span class="kicker">How Recovery Actually Works</span>
+          <h2>Our 3-Phase Harbourfront Rehab Roadmap</h2>
+        </div>
+        <div class="phases">
+          <div class="phase"><span>Phase 01 · Weeks 1–2</span><h3>Calm the Pain</h3><p>Targeted hands-on manual therapy, IMS dry needling, and load management so you sleep and move comfortably right away.</p></div>
+          <div class="phase"><span>Phase 02 · Weeks 3–5</span><h3>Restore Full Mobility</h3><p>Progressive strength and joint control exercises sent directly to your phone with short, clear video demos.</p></div>
+          <div class="phase"><span>Phase 03 · Weeks 6+</span><h3>Bulletproof Your Body</h3><p>Sport- and work-specific resilience so the same injury doesn't flare back up next season.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="book">
+      <div class="container book-grid">
+        <div>
+          <span class="kicker">Ontario Insurance &amp; Visit FAQ</span>
+          <h2 style="font-size:2.2rem; color:var(--forest); margin-bottom:20px;">Good to Know Before Your Visit</h2>
+          <details open>
+            <summary>Do I need a doctor's referral in Ontario?</summary>
+            <p>No! Physiotherapists, Chiropractors, and RMTs are primary-care practitioners in Ontario. (A few extended health plans ask for a doctor's note for reimbursement — we'll help you check your plan.)</p>
+          </details>
+          <details>
+            <summary>What are your session fees in CAD?</summary>
+            <p>Initial 45-min Physiotherapy Assessment is $125 CAD, follow-ups $98 CAD. 60-min RMT is $115 CAD + HST. We bill your insurer directly so you only pay any remaining co-pay.</p>
+          </details>
+          <details>
+            <summary>Do you offer early morning or evening slots?</summary>
+            <p>Yes — open 7:00 AM to 8:00 PM Monday to Friday, plus Saturdays 9:00 AM – 3:00 PM.</p>
+          </details>
+        </div>
+        <form class="book-box" id="physioForm">
+          <h3 style="font-size:1.5rem; color:var(--forest); margin-bottom:16px;">Book Your 1-on-1 Assessment</h3>
+          <div class="row"><label>Your Name</label><input type="text" placeholder="Rachel Kim" required /></div>
+          <div class="row"><label>Phone Number</label><input type="tel" placeholder="(416) 555-0128" required /></div>
+          <div class="row">
+            <label>Treatment</label>
+            <select>
+              <option>Physiotherapy Initial Assessment — 45 min ($125 CAD)</option>
+              <option>Registered Massage Therapy (RMT) — 60 min ($115 CAD)</option>
+              <option>Chiropractic Assessment ($110 CAD)</option>
+              <option>Custom Orthotics Consultation</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-forest" style="width:100%;">Request Appointment Slot</button>
+          <p class="msg" id="physioMsg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container f-row">
+      <span><strong>Harbourfront Physio &amp; Rehab</strong> · 215 Queens Quay W, Toronto, ON</span>
+      <span>Sample Clinic Website Crafted by <a href="../index.html" style="color:#6ee7b7; font-weight:700;">Pixel Mint</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("physioForm").addEventListener("submit", (e) => {
+      e.preventDefault(); document.getElementById("physioMsg").textContent = "Demo booking sent! On a live clinic site, this connects straight to Jane App or your front desk.";
+    });
+  </script>
+</body>
+</html>

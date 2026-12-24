@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTA Pro Plumbing &amp; Heating — Licensed 24/7 Toronto Technicians</title>
+  <meta name="description" content="Red Seal & TSSA licensed plumbers and HVAC technicians serving Toronto & GTA. Upfront flat-rate CAD pricing, Toronto $3,400 flood rebate specialists." />
+  <link rel="icon" type="image/jpeg" href="../assets/pixelmint-emblem.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo-bar.css" />
+  <style>
+    :root { --navy: #0a1220; --panel: #131f33; --amber: #f59e0b; --amber-dark: #d97706; --slate: #475569; --bg: #f6f8fb; --border: #e2e8f0; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Inter", sans-serif; color: var(--navy); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.1; letter-spacing: -0.025em; margin-top: 0; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+
+    .nav { background: #fff; border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; min-height: 74px; gap: 16px; }
+    .logo { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.28rem; display: inline-flex; align-items: center; gap: 10px; }
+    .mark { width: 36px; height: 36px; border-radius: 8px; background: var(--navy); color: var(--amber); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+    .nav-links { display: flex; gap: 24px; font-size: 0.9rem; font-weight: 600; color: var(--slate); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 0.94rem; border: 1px solid transparent; cursor: pointer; transition: transform 0.16s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-amber { background: var(--amber); color: var(--navy); }
+    .btn-amber:hover { background: var(--amber-dark); color: #fff; }
+    .btn-outline-light { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.25); color: #fff; }
+
+    .hero { background: radial-gradient(circle at 82% 20%, rgba(245, 158, 11, 0.18), transparent 40%), var(--navy); color: #fff; padding: 62px 0 74px; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 48px; align-items: center; }
+    .live-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.35); color: #fcd34d; font-size: 0.8rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 0 4px rgba(251,191,36,0.25); }
+    .hero h1 { font-size: clamp(2.35rem, 4.4vw, 3.5rem); margin-bottom: 16px; }
+    .hero p { color: #cbd5e1; font-size: 1.06rem; margin: 0 0 28px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .photo-box { border-radius: 20px; overflow: hidden; border: 2px solid rgba(255,255,255,0.14); box-shadow: 0 28px 56px -16px rgba(0,0,0,0.6); }
+    .photo-box img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+
+    /* Guarantee Strip */
+    .trust-bar { background: var(--amber); color: var(--navy); padding: 18px 0; font-weight: 700; font-size: 0.9rem; }
+    .trust-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+
+    .section { padding: 84px 0; }
+    .section-white { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .kicker { display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--amber-dark); margin-bottom: 10px; }
+    .head { max-width: 680px; margin-bottom: 42px; }
+    .head.center { margin: 0 auto 42px; text-align: center; }
+    .head h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); margin-bottom: 10px; }
+    .head p { margin: 0; color: var(--slate); font-size: 1.02rem; }
+
+    /* Pricing / Services Grid */
+    .svc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .svc-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .rate { display: inline-block; background: #fef3c7; color: #92400e; font-weight: 800; font-size: 0.82rem; padding: 4px 11px; border-radius: 999px; margin-bottom: 12px; width: fit-content; }
+    .svc-card h3 { font-size: 1.22rem; margin-bottom: 8px; }
+    .svc-card p { margin: 0 0 14px; font-size: 0.92rem; color: var(--slate); }
+    .svc-card ul { padding-left: 18px; margin: 0; font-size: 0.88rem; color: var(--navy); }
+
+    /* Toronto Rebate Spotlight */
+    .rebate-box { background: var(--navy); color: #e2e8f0; border-radius: 24px; padding: 42px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; }
+    .rebate-box h2 { color: #fff; font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 12px; }
+    .rebate-stat { background: var(--panel); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 18px; padding: 26px; text-align: center; }
+    .rebate-stat strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 2.6rem; color: var(--amber); }
+
+    /* Reviews + Dispatch */
+    .rev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .rev { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .rev p { margin: 0 0 12px; font-size: 0.93rem; color: var(--slate); }
+    .areas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 28px 0 0; }
+    .areas span { background: #fff; border: 1px solid var(--border); padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; }
+
+    .form-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 38px; align-items: start; }
+    .dispatch-card { background: var(--navy); color: #cbd5e1; border-radius: 22px; padding: 32px; }
+    .dispatch-card h3 { color: #fff; font-size: 1.45rem; margin-bottom: 14px; }
+    .form-card { background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: 34px; }
+    .row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .row label { font-size: 0.84rem; font-weight: 600; }
+    .row input, .row select, .row textarea { padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; }
+    .msg { font-size: 0.88rem; font-weight: 600; color: #059669; margin-top: 10px; min-height: 1.2em; }
+    footer { background: var(--navy); color: #94a3b8; padding: 36px 0; font-size: 0.88rem; }
+    .f-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 900px) { .hero-grid, .svc-grid, .rebate-box, .rev-grid, .form-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="pm-demo-bar">
+    <div class="pm-demo-bar-inner">
+      <div class="pm-demo-left">
+        <span class="pm-demo-pill">Pixel Mint Live Demo · 03</span>
+        <span class="pm-demo-text">Toronto Plumbing &amp; HVAC Concept · Built to Convert Local Calls</span>
+      </div>
+      <div class="pm-demo-actions">
+        <a href="../index.html#showcase" class="pm-demo-back">← All 10 Toronto Demos</a>
+        <a href="https://wa.me/14165550199?text=Hi%20Pixel%20Mint!%20I%20saw%20the%20GTA%20Pro%20Plumbing%20demo%20and%20want%20a%20website%20quote." target="_blank" rel="noopener noreferrer" class="pm-demo-cta">Get Free Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo"><span class="mark">GP</span> GTA Pro Plumbing &amp; Heating</a>
+      <nav class="nav-links">
+        <a href="#services">Upfront Rates</a>
+        <a href="#rebate">City Rebates</a>
+        <a href="#reviews">GTA Reviews</a>
+        <a href="#estimate">Callback</a>
+      </nav>
+      <a href="tel:+14165550177" class="btn btn-amber">24/7: (416) 555-0177</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="live-pill"><span class="dot"></span> 6 Service Vans Live Across Toronto &amp; GTA Right Now</span>
+          <h1>No Mess. No Overtime Games. Just Honest Toronto Plumbers.</h1>
+          <p>
+            From century-home copper repipes in Riverdale to burst winter pipes in Mississauga —
+            our Red Seal &amp; TSSA licensed crew arrives in clean vans, wears boot covers, and gives you
+            the exact flat-rate CAD price before touching a wrench.
+          </p>
+          <div class="hero-cta">
+            <a href="tel:+14165550177" class="btn btn-amber">Call Now: (416) 555-0177</a>
+            <a href="#estimate" class="btn btn-outline-light">Request 15-Min Callback</a>
+          </div>
+          <p style="font-size:0.86rem; color:#94a3b8; margin:0;">★ 4.9 Google Rating (310+ Verified GTA Homeowners) · 2-Year Parts &amp; Labour Warranty</p>
+        </div>
+        <div class="photo-box">
+          <img src="../assets/demo-trades-hero.jpg" alt="Licensed Toronto plumber inspecting modern kitchen faucet and copper under-sink lines" />
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-bar">
+      <div class="container trust-inner">
+        <span>✓ Red Seal &amp; TSSA Certified</span>
+        <span>✓ Fully WSIB Insured</span>
+        <span>✓ Same-Day GTA Dispatch</span>
+        <span>✓ Upfront Flat-Rate Book (Zero Surprise Overtime)</span>
+      </div>
+    </div>
+
+    <section class="section section-white" id="services">
+      <div class="container">
+        <div class="head center">
+          <span class="kicker">Transparent CAD Pricing</span>
+          <h2>Common Jobs We Solve Every Day Across the GTA</h2>
+          <p>Homeowners hate mystery hourly rates. We diagnose first and give you a written flat price so you stay in control.</p>
+        </div>
+        <div class="svc-grid">
+          <div class="svc-card">
+            <div>
+              <span class="rate">From $129 CAD</span>
+              <h3>Drains, Tree Roots &amp; Backups</h3>
+              <p>Toronto's mature street trees love old clay sewer lines. We clear clogs cleanly and show you live HD camera footage.</p>
+              <ul>
+                <li>Kitchen, shower &amp; main basement drains</li>
+                <li>High-pressure hydro-jetting</li>
+                <li>HD sewer camera video inspection</li>
+              </ul>
+            </div>
+          </div>
+          <div class="svc-card">
+            <div>
+              <span class="rate">From $149 CAD</span>
+              <h3>Leaks, Fixtures &amp; Century Homes</h3>
+              <p>Fast repairs for dripping shut-off valves, low water pressure, toilet rebuilds, and lead pipe upgrades.</p>
+              <ul>
+                <li>Copper &amp; PEX leak repairs</li>
+                <li>Main shut-off valve upgrades</li>
+                <li>Faucet, vanity &amp; garburator installs</li>
+              </ul>
+            </div>
+          </div>
+          <div class="svc-card">
+            <div>
+              <span class="rate">Free Written Quote</span>
+              <h3>Tankless Water Heaters &amp; Heating</h3>
+              <p>No-heat winter rescues, high-efficiency Navien tankless installs, and hydronic radiator balancing.</p>
+              <ul>
+                <li>24/7 winter no-heat response</li>
+                <li>Water heater buyout &amp; tankless swaps</li>
+                <li>Annual furnace safety tune-ups</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toronto Basement Flood Rebate Spotlight -->
+    <section class="section" id="rebate">
+      <div class="container">
+        <div class="rebate-box">
+          <div>
+            <span class="kicker" style="color:#fcd34d;">Toronto Homeowner Rebate Specialist</span>
+            <h2>Protect Your Basement &amp; Claim the City of Toronto Flood Subsidy.</h2>
+            <p style="color:#cbd5e1;">
+              Heavy summer storms in Toronto can overwhelm neighbourhood sewers in minutes. We handle the full
+              City of Toronto permit, backwater valve, and sump pump installation — plus fill out your rebate paperwork so you don't have to.
+            </p>
+            <a href="#estimate" class="btn btn-amber" style="margin-top:8px;">Check My Home's Rebate Eligibility</a>
+          </div>
+          <div class="rebate-stat">
+            <span style="font-size:0.82rem; text-transform:uppercase; letter-spacing:0.08em; color:#cbd5e1;">City of Toronto Rebate Up To</span>
+            <strong>$3,400 CAD</strong>
+            <span style="font-size:0.86rem; color:#94a3b8;">Backwater Valve ($1,250) + Sump Pump ($1,750) + Pipe Severance ($400)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GTA Reviews & Coverage -->
+    <section class="section section-white" id="reviews">
+      <div class="container">
+        <div class="head center">
+          <span class="kicker">Trusted By Your Neighbours</span>
+          <h2>Real Feedback From GTA Homeowners</h2>
+        </div>
+        <div class="rev-grid">
+          <div class="rev">
+            <div style="color:#d97706; margin-bottom:8px;">★★★★★</div>
+            <p>"Our basement floor drain backed up at 8 PM on a Sunday in High Park. Chris was here in 45 minutes, cleared a tree root blockage, and charged the exact quote he gave on the phone."</p>
+            <strong>— Sarah &amp; Mike T., High Park</strong>
+          </div>
+          <div class="rev">
+            <div style="color:#d97706; margin-bottom:8px;">★★★★★</div>
+            <p>"They replaced our old galvanized lines with copper in our 1920s Leslieville semi. Spotless work, zero drywall surprises, and water pressure feels like a brand-new house."</p>
+            <strong>— Devin K., Leslieville</strong>
+          </div>
+          <div class="rev">
+            <div style="color:#d97706; margin-bottom:8px;">★★★★★</div>
+            <p>"Installed our backwater valve and sump pump and walked us through the entire City of Toronto subsidy claim. Cheque arrived right on schedule."</p>
+            <strong>— Nadia R., Etobicoke</strong>
+          </div>
+        </div>
+        <div class="areas">
+          <span>Downtown Toronto</span><span>High Park &amp; Bloor West</span><span>Leslieville &amp; Beaches</span><span>North York</span><span>Etobicoke</span><span>Scarborough</span><span>Mississauga</span><span>Vaughan &amp; Markham</span><span>Oakville</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Callback Form -->
+    <section class="section" id="estimate">
+      <div class="container form-grid">
+        <div class="dispatch-card">
+          <h3>Need a Plumber Today?</h3>
+          <p>For active leaks or flooding, call <strong>(416) 555-0177</strong> and our live Toronto dispatcher will route the closest truck immediately.</p>
+          <p style="margin-top:18px;">For quotes, renovations, or non-urgent repairs, fill out the form and a licensed technician will call or text you back within 15 minutes.</p>
+        </div>
+        <form class="form-card" id="tradesForm">
+          <h3>Request Your 15-Minute Callback</h3>
+          <div class="row"><label>Your Name</label><input type="text" placeholder="Mark Stevens" required /></div>
+          <div class="row"><label>Phone / WhatsApp</label><input type="tel" placeholder="(416) 555-0123" required /></div>
+          <div class="row"><label>Neighbourhood</label><input type="text" placeholder="e.g., Etobicoke / North York / Danforth" required /></div>
+          <div class="row">
+            <label>How Can We Help?</label>
+            <select>
+              <option>Clogged Drain / Sewer Backup</option>
+              <option>Leaking Pipe, Faucet or Toilet</option>
+              <option>Toronto $3,400 Flood Rebate (Backwater Valve / Sump Pump)</option>
+              <option>Tankless Water Heater / Furnace Service</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-amber" style="width:100%;">Request Licensed Callback</button>
+          <p class="msg" id="tradesMsg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container f-row">
+      <span><strong>GTA Pro Plumbing &amp; Heating</strong> · Serving Toronto &amp; GTA 24/7 · TSSA &amp; WSIB Registered</span>
+      <span>Sample Trades Website Crafted by <a href="../index.html" style="color:#6ee7b7; font-weight:700;">Pixel Mint</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("tradesForm").addEventListener("submit", (e) => {
+      e.preventDefault(); document.getElementById("tradesMsg").textContent = "Demo callback requested! On a live trades site, this texts your dispatch phone immediately.";
+    });
+  </script>
+</body>
+</html>

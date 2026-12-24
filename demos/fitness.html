@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse Studio — King West Reformer Pilates &amp; Strength, Toronto</title>
+  <meta name="description" content="Boutique 14-spot Reformer Pilates, strength conditioning, and recovery studio on King St W, Toronto. 3-Class Intro Pack for $49 CAD." />
+  <link rel="icon" type="image/jpeg" href="../assets/pixelmint-emblem.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo-bar.css" />
+  <style>
+    :root { --black: #09090b; --card: #141418; --mint: #10b981; --coral: #f43f5e; --muted: #a1a1aa; --border: rgba(255,255,255,0.1); }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Inter", sans-serif; background: var(--black); color: #fafafa; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; line-height: 1.06; letter-spacing: -0.025em; margin-top: 0; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+
+    .nav { background: rgba(9, 9, 11, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; min-height: 76px; gap: 20px; }
+    .logo { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.4rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .logo span { color: var(--mint); }
+    .nav-links { display: flex; gap: 26px; font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 26px; border-radius: 999px; font-weight: 700; font-size: 0.92rem; border: 1px solid transparent; cursor: pointer; transition: transform 0.16s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-mint { background: var(--mint); color: #052e16; }
+    .btn-ghost { background: rgba(255,255,255,0.06); border-color: var(--border); color: #fff; }
+
+    /* High-Energy Editorial Hero */
+    .studio-hero {
+      padding: 60px 0 74px;
+      background:
+        radial-gradient(circle at 82% 16%, rgba(16, 185, 129, 0.18), transparent 40%),
+        radial-gradient(circle at 12% 86%, rgba(244, 63, 94, 0.14), transparent 36%),
+        var(--black);
+    }
+    .hero-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 46px; align-items: center; }
+    .pill { display: inline-block; background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.32); font-size: 0.78rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+    .studio-hero h1 { font-size: clamp(2.5rem, 4.8vw, 3.85rem); margin-bottom: 18px; }
+    .studio-hero p { color: var(--muted); font-size: 1.05rem; margin: 0 0 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .photo-wrap { position: relative; border-radius: 24px; padding: 10px; background: var(--card); border: 1px solid var(--border); box-shadow: 0 28px 60px -16px rgba(0,0,0,0.75); }
+    .photo-wrap img { width: 100%; border-radius: 16px; aspect-ratio: 16/10; object-fit: cover; }
+    .offer-badge { position: absolute; bottom: -16px; left: 20px; background: var(--mint); color: #052e16; font-weight: 800; padding: 10px 18px; border-radius: 14px; font-size: 0.86rem; box-shadow: 0 14px 30px -8px rgba(16, 185, 129, 0.5); }
+
+    .section { padding: 84px 0; border-top: 1px solid var(--border); }
+    .kicker { display: inline-block; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #6ee7b7; margin-bottom: 10px; }
+    .head { max-width: 660px; margin: 0 auto 42px; text-align: center; }
+    .head h2 { font-size: clamp(2rem, 3.6vw, 3rem); margin-bottom: 10px; }
+    .head p { margin: 0; color: var(--muted); }
+
+    /* Interactive Schedule Filter */
+    .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+    .tab { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 9px 20px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .tab.active { background: var(--mint); color: #052e16; border-color: var(--mint); }
+    .sched-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .c-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 26px; }
+    .c-time { display: inline-block; color: #6ee7b7; font-weight: 800; font-size: 0.82rem; margin-bottom: 8px; }
+    .c-card h3 { font-size: 1.25rem; margin-bottom: 6px; }
+    .c-card p { margin: 0 0 12px; font-size: 0.9rem; color: var(--muted); }
+    .c-coach { font-size: 0.8rem; font-weight: 700; color: #d4d4d8; }
+
+    /* Memberships */
+    .mem-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .mem { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; }
+    .mem-pop { border: 2px solid var(--mint); background: linear-gradient(160deg, #141418 0%, #052e16 100%); }
+    .mem-price { font-family: "Bricolage Grotesque", sans-serif; font-size: 2rem; font-weight: 800; color: #fff; margin: 10px 0; }
+    .mem ul { padding-left: 18px; margin: 0 0 24px; color: #d4d4d8; font-size: 0.92rem; }
+    .mem li { margin-bottom: 6px; }
+
+    /* Amenities Strip */
+    .amen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+    .am { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; text-align: center; }
+    .am strong { display: block; color: #fff; margin-bottom: 4px; }
+    .am span { font-size: 0.84rem; color: var(--muted); }
+
+    /* Trial Form */
+    .trial-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 38px; align-items: center; }
+    .trial-box { background: linear-gradient(145deg, #141418, #064e3b); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 24px; padding: 36px; }
+    .row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .row label { font-size: 0.84rem; font-weight: 600; color: #d1fae5; }
+    .row input, .row select { padding: 11px 14px; border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; background: rgba(9, 9, 11, 0.75); color: #fff; font-family: inherit; }
+    .msg { font-size: 0.88rem; font-weight: 600; color: #6ee7b7; margin-top: 10px; min-height: 1.2em; }
+    footer { border-top: 1px solid var(--border); padding: 36px 0; font-size: 0.88rem; color: var(--muted); }
+    .f-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 920px) { .hero-grid, .sched-grid, .mem-grid, .amen, .trial-grid { grid-template-columns: 1fr; } .nav-links { display: none; } .offer-badge { position: static; margin-top: 12px; } }
+  </style>
+</head>
+<body>
+  <div class="pm-demo-bar">
+    <div class="pm-demo-bar-inner">
+      <div class="pm-demo-left">
+        <span class="pm-demo-pill">Pixel Mint Live Demo · 10</span>
+        <span class="pm-demo-text">Toronto Fitness &amp; Pilates Studio Concept · Live Schedule + Intro Pack</span>
+      </div>
+      <div class="pm-demo-actions">
+        <a href="../index.html#showcase" class="pm-demo-back">← All 10 Toronto Demos</a>
+        <a href="https://wa.me/14165550199?text=Hi%20Pixel%20Mint!%20I%20saw%20the%20Pulse%20Studio%20fitness%20demo%20and%20want%20a%20website%20quote." target="_blank" rel="noopener noreferrer" class="pm-demo-cta">Get Free Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Pulse <span>Studio</span></a>
+      <nav class="nav-links">
+        <a href="#schedule">Schedule</a>
+        <a href="#pricing">Memberships</a>
+        <a href="#trial">$49 Intro Pass</a>
+      </nav>
+      <a href="#trial" class="btn btn-mint">3 Classes for $49</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="studio-hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">510 King St W · Toronto · Capped at 14 Spots</span>
+          <h1>45 Minutes of Sculpt, Strength &amp; Zero Crowded Gym Chaos.</h1>
+          <p>Custom oak Reformer Pilates, coach-led kettlebell strength, and eucalyptus rain-shower locker rooms right on the 504 King streetcar line — built for Torontonians who want real results before work.</p>
+          <div class="cta-row">
+            <a href="#trial" class="btn btn-mint">Claim 3 Classes for $49 CAD</a>
+            <a href="#schedule" class="btn btn-ghost">Explore Today's Classes</a>
+          </div>
+          <span style="font-size:0.86rem; color:#d4d4d8; font-weight:600;">★ 4.9 Google Rating · Open 6:00 AM – 8:30 PM Daily · Grip Socks Included on Visit 1</span>
+        </div>
+        <div class="photo-wrap">
+          <img src="../assets/demo-fitness-hero.jpg" alt="King West Toronto boutique Pilates and strength studio with oak reformers" />
+          <div class="offer-badge">New to Pulse? 3 Classes for $49 CAD (Save $62)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="schedule">
+      <div class="container">
+        <div class="head">
+          <span class="kicker">Filter By Training Style</span>
+          <h2>Today's King West Class Schedule</h2>
+          <p>Small 14-person classes mean our coaches actually know your name and dial in your form.</p>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-f="all">All Classes</button>
+          <button class="tab" data-f="pilates">Reformer Pilates</button>
+          <button class="tab" data-f="strength">Strength &amp; Burn</button>
+          <button class="tab" data-f="recovery">Mobility &amp; Stretch</button>
+        </div>
+        <div class="sched-grid" id="schedGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="head">
+          <span class="kicker">No Annual Lock-Ins</span>
+          <h2>Simple CAD Packs &amp; Unlimited Memberships</h2>
+          <p>Pause anytime for travel or cottages — zero awkward cancellation hoops.</p>
+        </div>
+        <div class="mem-grid">
+          <div class="mem">
+            <div>
+              <span class="kicker">First-Timers Only</span>
+              <h3>3-Class Intro Pack</h3>
+              <div class="mem-price">$49 CAD</div>
+              <ul>
+                <li>Try Reformer, Strength &amp; Mobility</li>
+                <li>Valid 21 days from your first class</li>
+                <li>Complimentary pair of grip socks</li>
+              </ul>
+            </div>
+            <a href="#trial" class="btn btn-ghost">Claim $49 Intro</a>
+          </div>
+          <div class="mem mem-pop">
+            <div>
+              <span class="kicker">Best Value</span>
+              <h3>Unlimited Monthly</h3>
+              <div class="mem-price">$239 / mo CAD</div>
+              <ul>
+                <li>Unlimited Reformer &amp; Strength classes</li>
+                <li>14-day priority booking window</li>
+                <li>2 free guest passes every month</li>
+              </ul>
+            </div>
+            <a href="#trial" class="btn btn-mint">Start Unlimited</a>
+          </div>
+          <div class="mem">
+            <div>
+              <span class="kicker">Flexible Schedule</span>
+              <h3>10-Class Pack</h3>
+              <div class="mem-price">$290 CAD</div>
+              <ul>
+                <li>$29 per class across all formats</li>
+                <li>Valid for 6 full months</li>
+                <li>Shareable with a partner or friend</li>
+              </ul>
+            </div>
+            <a href="#trial" class="btn btn-ghost">Buy 10-Pack</a>
+          </div>
+        </div>
+        <div class="amen">
+          <div class="am"><strong>Rain Showers &amp; Dyson</strong><span>Walk straight to the office fresh</span></div>
+          <div class="am"><strong>Cold Eucalyptus Towels</strong><span>Waiting for you after every class</span></div>
+          <div class="am"><strong>14-Person Cap</strong><span>Real form cues, never packed rows</span></div>
+          <div class="am"><strong>504 King Streetcar</strong><span>Steps from Spadina &amp; King W</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="trial">
+      <div class="container trial-grid">
+        <div>
+          <span class="kicker">Ready For Class #1?</span>
+          <h2 style="font-size:2.4rem; margin-bottom:14px;">Come Feel the Difference on King West.</h2>
+          <p style="color:var(--muted);">Never been on a reformer before? Half our morning classes are first-timers. Arrive 10 minutes early and your coach will walk you through every spring and strap.</p>
+          <p style="color:#d4d4d8; margin-top:16px;"><strong>510 King St W, 2nd Floor, Toronto, ON</strong> · (416) 555-0171</p>
+        </div>
+        <form class="trial-box" id="fitForm">
+          <h3 style="font-size:1.55rem; margin-bottom:14px;">Reserve Your 3-Class Intro Pack ($49 CAD)</h3>
+          <div class="row"><label>Your Name</label><input type="text" placeholder="Chloe Grant" required /></div>
+          <div class="row"><label>Phone / WhatsApp</label><input type="tel" placeholder="(416) 555-0171" required /></div>
+          <div class="row">
+            <label>Which Class Would You Like First?</label>
+            <select>
+              <option>Sculpt Reformer Pilates (Beginner Friendly)</option>
+              <option>King West Lunch Strength (45 Min)</option>
+              <option>Athletic Burn &amp; Conditioning</option>
+              <option>Candlelit Stretch &amp; Mobility</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-mint" style="width:100%;">Claim My $49 Intro Pass</button>
+          <p class="msg" id="fitMsg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container f-row">
+      <span><strong>Pulse Studio</strong> · 510 King St W, Toronto, ON</span>
+      <span>Sample Fitness Website Crafted by <a href="../index.html" style="color:#6ee7b7; font-weight:700;">Pixel Mint</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const classes = [
+      { cat: "pilates", time: "6:30 AM · 45 MIN", name: "Sculpt Reformer Pilates", desc: "Slow-burn core, glutes & posture alignment on custom oak reformers.", coach: "Coach Hannah · 3 spots left" },
+      { cat: "strength", time: "7:30 AM · 45 MIN", name: "King West Power Circuit", desc: "Kettlebell, dumbbell & sled conditioning to start your morning sharp.", coach: "Coach Devon · 5 spots left" },
+      { cat: "pilates", time: "12:15 PM · 45 MIN", name: "Express Lunch Reformer", desc: "Full-body sculpt timed so you're showered and back at your desk by 1:15.", coach: "Coach Maya · 4 spots left" },
+      { cat: "strength", time: "5:30 PM · 50 MIN", name: "Athletic Burn & Core", desc: "High-energy strength intervals set to curated Toronto house playlists.", coach: "Coach Andre · 2 spots left" },
+      { cat: "pilates", time: "6:30 PM · 50 MIN", name: "Jumpboard Cardio Pilates", desc: "Low-impact cardio bursts paired with deep reformer core stability.", coach: "Coach Hannah · 6 spots left" },
+      { cat: "recovery", time: "7:30 PM · 45 MIN", name: "Candlelit Mobility & Stretch", desc: "Unwind tight hips, shoulders, and lower back after a long downtown day.", coach: "Coach Sam · 7 spots left" }
+    ];
+    const sg = document.getElementById("schedGrid");
+    const render = (f) => {
+      const list = f === "all" ? classes : classes.filter((c) => c.cat === f);
+      sg.innerHTML = list.map((c) => `<div class="c-card"><span class="c-time">${c.time}</span><h3>${c.name}</h3><p>${c.desc}</p><span class="c-coach">${c.coach}</span></div>`).join("");
+    };
+    render("all");
+    document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active"); render(b.dataset.f);
+    }));
+    document.getElementById("fitForm").addEventListener("submit", (e) => {
+      e.preventDefault(); document.getElementById("fitMsg").textContent = "Demo pass reserved! On a live studio site, this connects straight to Mindbody, Mariana Tek, or Stripe.";
+    });
+  </script>
+</body>
+</html>

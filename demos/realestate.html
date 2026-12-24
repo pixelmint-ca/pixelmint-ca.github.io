@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claire Bennett Real Estate — Toronto &amp; GTA Neighbourhood Broker</title>
+  <meta name="description" content="Trusted Toronto & GTA real estate advisory for buyers and sellers across Leslieville, Liberty Village, High Park, and Midtown." />
+  <link rel="icon" type="image/jpeg" href="../assets/pixelmint-emblem.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo-bar.css" />
+  <style>
+    :root { --ink: #0f172a; --forest: #064e3b; --emerald: #047857; --mist: #f0fdf4; --stone: #f8f7f4; --muted: #475569; --border: #e2e8f0; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Inter", sans-serif; color: var(--ink); background: #fff; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    h1, h2 { font-family: "Libre Baskerville", Georgia, serif; line-height: 1.18; letter-spacing: -0.02em; margin-top: 0; }
+    h3 { font-family: "Inter", sans-serif; line-height: 1.25; margin-top: 0; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+
+    .nav { background: #fff; border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; min-height: 76px; gap: 20px; }
+    .logo { font-family: "Libre Baskerville", serif; font-weight: 700; font-size: 1.2rem; }
+    .logo span { color: var(--emerald); }
+    .nav-links { display: flex; gap: 26px; font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 26px; border-radius: 8px; font-weight: 600; font-size: 0.92rem; border: 1px solid transparent; cursor: pointer; transition: transform 0.16s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-forest { background: var(--forest); color: #fff; }
+    .btn-light { background: #fff; border-color: var(--border); color: var(--ink); }
+
+    /* Panoramic Architectural Hero */
+    .pan-hero { position: relative; background: var(--stone); padding: 64px 0 80px; border-bottom: 1px solid var(--border); }
+    .hero-top { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: end; margin-bottom: 36px; }
+    .pill { display: inline-block; background: #dcfce7; color: var(--forest); font-size: 0.78rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; }
+    .pan-hero h1 { font-size: clamp(2.2rem, 4.1vw, 3.35rem); margin-bottom: 0; }
+    .hero-side p { color: var(--muted); margin: 0 0 20px; font-size: 1rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .pan-photo { position: relative; border-radius: 22px; overflow: hidden; max-height: 490px; box-shadow: 0 28px 60px -18px rgba(15, 23, 42, 0.24); }
+    .pan-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .stats-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px 26px; }
+    .stats-bar strong { display: block; font-family: "Libre Baskerville", serif; font-size: 1.45rem; color: var(--forest); }
+    .stats-bar span { font-size: 0.82rem; color: var(--muted); }
+
+    .section { padding: 84px 0; }
+    .section-stone { background: var(--stone); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .kicker { display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--emerald); margin-bottom: 10px; }
+    .head { max-width: 680px; margin: 0 auto 44px; text-align: center; }
+    .head h2 { font-size: clamp(1.85rem, 3.2vw, 2.55rem); margin-bottom: 10px; }
+    .head p { margin: 0; color: var(--muted); }
+
+    /* Neighbourhood Explorer */
+    .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .tab { background: #fff; border: 1px solid var(--border); color: var(--muted); padding: 10px 20px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .tab.active { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .hood-card { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 36px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; }
+    .hood-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .hm { background: var(--stone); border-radius: 14px; padding: 18px; }
+    .hm strong { display: block; font-size: 1.15rem; color: var(--forest); }
+    .hm span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Listings */
+    .listings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .l-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: 0 6px 20px -8px rgba(15,23,42,0.08); }
+    .l-top { padding: 24px; color: #fff; min-height: 125px; display: flex; flex-direction: column; justify-content: space-between; }
+    .lt1 { background: linear-gradient(135deg, #0f172a, #064e3b); }
+    .lt2 { background: linear-gradient(135deg, #1e293b, #0369a1); }
+    .lt3 { background: linear-gradient(135deg, #0f172a, #4338ca); }
+    .l-tag { width: fit-content; background: rgba(255,255,255,0.18); font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; }
+    .l-price { font-family: "Libre Baskerville", serif; font-size: 1.45rem; font-weight: 700; }
+    .l-body { padding: 22px; }
+    .l-body h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .l-body p { margin: 0 0 12px; font-size: 0.9rem; color: var(--muted); }
+    .l-specs { font-size: 0.84rem; font-weight: 700; color: var(--emerald); }
+
+    /* Playbook */
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .step { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .step span { font-size: 0.78rem; font-weight: 800; color: var(--emerald); }
+    .step h3 { font-size: 1.05rem; margin: 8px 0; }
+    .step p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    /* Valuation */
+    .val-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 40px; align-items: start; }
+    details { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+    summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+    details p { margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }
+    .val-box { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 34px; box-shadow: 0 18px 40px -14px rgba(15,23,42,0.1); }
+    .row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .row label { font-size: 0.84rem; font-weight: 600; }
+    .row input, .row select { padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; }
+    .msg { font-size: 0.88rem; font-weight: 600; color: var(--emerald); margin-top: 10px; min-height: 1.2em; }
+    footer { background: var(--ink); color: #cbd5e1; padding: 38px 0; font-size: 0.88rem; }
+    .f-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 920px) { .hero-top, .stats-bar, .hood-card, .listings, .steps, .val-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="pm-demo-bar">
+    <div class="pm-demo-bar-inner">
+      <div class="pm-demo-left">
+        <span class="pm-demo-pill">Pixel Mint Live Demo · 06</span>
+        <span class="pm-demo-text">Toronto Real Estate Broker Concept · Neighbourhood Guide + Valuation Funnel</span>
+      </div>
+      <div class="pm-demo-actions">
+        <a href="../index.html#showcase" class="pm-demo-back">← All 10 Toronto Demos</a>
+        <a href="https://wa.me/14165550199?text=Hi%20Pixel%20Mint!%20I%20saw%20the%20Claire%20Bennett%20Real%20Estate%20demo%20and%20want%20a%20quote." target="_blank" rel="noopener noreferrer" class="pm-demo-cta">Get Free Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Claire Bennett <span>Real Estate</span></a>
+      <nav class="nav-links">
+        <a href="#hoods">Neighbourhoods</a>
+        <a href="#listings">Listings</a>
+        <a href="#playbook">Selling Playbook</a>
+        <a href="#valuation">Home Value</a>
+      </nav>
+      <a href="#valuation" class="btn btn-forest">Free Home Valuation</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="pan-hero">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <span class="pill">Toronto &amp; GTA Broker · RECO Registered</span>
+            <h1>Calm, Data-Driven Representation in Toronto's Fast-Moving Market.</h1>
+          </div>
+          <div class="hero-side">
+            <p>Whether you're buying your first semi in Leslieville or downsizing from a family detached in Midtown, you deserve straight market numbers — never sales pressure.</p>
+            <div class="hero-cta">
+              <a href="#valuation" class="btn btn-forest">What's My Home Worth?</a>
+              <a href="#listings" class="btn btn-light">View Featured Homes</a>
+            </div>
+          </div>
+        </div>
+        <div class="pan-photo">
+          <img src="../assets/demo-realestate-hero.jpg" alt="Sunlit contemporary Toronto family home living room" />
+        </div>
+        <div class="stats-bar">
+          <div><strong>$140M+</strong><span>GTA Career Sales Volume</span></div>
+          <div><strong>11 Days</strong><span>Average Days on Market</span></div>
+          <div><strong>103.4%</strong><span>Average List-to-Sale Ratio</span></div>
+          <div><strong>92%</strong><span>Repeat &amp; Referral Clients</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hoods">
+      <div class="container">
+        <div class="head">
+          <span class="kicker">Hyper-Local GTA Insight</span>
+          <h2>Explore Toronto Neighbourhoods</h2>
+          <p>Every pocket of Toronto moves to its own rhythm — school catchments, laneway suite potential, and streetcar access all shape real value.</p>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-hood="leslieville">Leslieville</button>
+          <button class="tab" data-hood="liberty">Liberty Village</button>
+          <button class="tab" data-hood="midtown">Midtown (Yonge &amp; Eg)</button>
+          <button class="tab" data-hood="highpark">High Park &amp; Bloor West</button>
+        </div>
+        <div class="hood-card" id="hoodCard"></div>
+      </div>
+    </section>
+
+    <section class="section section-stone" id="listings">
+      <div class="container">
+        <div class="head">
+          <span class="kicker">Active &amp; Recently Sold</span>
+          <h2>Featured Toronto &amp; GTA Homes</h2>
+        </div>
+        <div class="listings">
+          <article class="l-card">
+            <div class="l-top lt1"><span class="l-tag">Just Listed</span><div class="l-price">$1,495,000 CAD</div></div>
+            <div class="l-body">
+              <h3>84 Pape Ave — Leslieville</h3>
+              <p>Renovated Victorian semi with chef's kitchen, skylights, mudroom, and private cedar deck.</p>
+              <div class="l-specs">3 Bed · 3 Bath · 2,100 sq ft</div>
+            </div>
+          </article>
+          <article class="l-card">
+            <div class="l-top lt2"><span class="l-tag">Open House Sat 2–4</span><div class="l-price">$829,000 CAD</div></div>
+            <div class="l-body">
+              <h3>55 East Liberty St — Liberty Village</h3>
+              <p>Bright southwest corner 2-bed + den suite with Lake Ontario views, locker, and EV parking.</p>
+              <div class="l-specs">2+1 Bed · 2 Bath · 940 sq ft</div>
+            </div>
+          </article>
+          <article class="l-card">
+            <div class="l-top lt3"><span class="l-tag">Sold 106% of Ask</span><div class="l-price">$2,180,000 CAD</div></div>
+            <div class="l-body">
+              <h3>192 Briar Hill Ave — Midtown</h3>
+              <p>Detached family home in Allenby school district with finished lower nanny suite.</p>
+              <div class="l-specs">4 Bed · 4 Bath · Sold in 6 Days</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="playbook">
+      <div class="container">
+        <div class="head">
+          <span class="kicker">How We Maximize Your Sale</span>
+          <h2>The 4-Step Toronto Selling Playbook</h2>
+        </div>
+        <div class="steps">
+          <div class="step"><span>STEP 01</span><h3>Pre-List Prep &amp; Staging</h3><p>Complimentary design consult, decluttering, fresh paint coordination, and full designer staging included.</p></div>
+          <div class="step"><span>STEP 02</span><h3>Architectural Media</h3><p>Twilight photography, 4K walkthrough film, Matterport 3D tour, and accurate floor plans.</p></div>
+          <div class="step"><span>STEP 03</span><h3>Targeted GTA Launch</h3><p>Pre-market broker previews, paid social campaigns, and packed weekend open houses.</p></div>
+          <div class="step"><span>STEP 04</span><h3>Firm Negotiation</h3><p>Clear offer-night strategy, vetted buyer financing, and smooth coordination with your Ontario real estate lawyer.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-stone" id="valuation">
+      <div class="container val-grid">
+        <div>
+          <span class="kicker">Ontario Buyer &amp; Seller FAQ</span>
+          <h2 style="font-size:2.1rem; margin-bottom:20px;">Straight Answers on Toronto Real Estate</h2>
+          <details open>
+            <summary>How much is Land Transfer Tax in Toronto?</summary>
+            <p>City of Toronto buyers pay both Ontario Provincial and Municipal Land Transfer Tax — though eligible first-time buyers receive up to $8,475 in combined rebates.</p>
+          </details>
+          <details>
+            <summary>Should I renovate before selling, or just stage?</summary>
+            <p>Most major renovations don't return 100% before listing. Strategic paint, lighting updates, and crisp staging usually deliver the highest ROI in 10 days.</p>
+          </details>
+          <details>
+            <summary>Do you work outside downtown Toronto?</summary>
+            <p>Yes — we regularly represent families across Etobicoke, North York, Mississauga, Oakville, and Vaughan.</p>
+          </details>
+        </div>
+        <form class="val-box" id="reForm">
+          <h3 style="font-size:1.45rem; margin-bottom:6px;">Request Your Free Home Valuation</h3>
+          <p style="color:var(--muted); font-size:0.92rem; margin-top:0;">Receive a custom comparable report for your exact street within 24 hours — zero obligation.</p>
+          <div class="row"><label>Property Address or Postal Code</label><input type="text" placeholder="e.g., 84 Pape Ave / M4M 2V6" required /></div>
+          <div class="row"><label>Your Name &amp; Phone</label><input type="text" placeholder="Daniel Park · (416) 555-0133" required /></div>
+          <div class="row"><label>Timeline</label><select><option>Thinking of Selling (Next 3–6 Months)</option><option>Looking to Buy in Toronto / GTA</option><option>Just Tracking My Equity</option></select></div>
+          <button type="submit" class="btn btn-forest" style="width:100%;">Send Free Valuation Request</button>
+          <p class="msg" id="reMsg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container f-row">
+      <span><strong>Claire Bennett Real Estate</strong> · Toronto &amp; GTA · RECO Licensed Broker</span>
+      <span>Sample Realtor Website Crafted by <a href="../index.html" style="color:#6ee7b7; font-weight:700;">Pixel Mint</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const hoods = {
+      leslieville: { title: "Leslieville (East End)", desc: "Tree-lined Victorian semis, Queen East indie coffee shops, top family parks, and quick streetcar access downtown. Huge demand from young families upgrading from condos.", avg: "$1.42M CAD", transit: "501 Queen + Ontario Line", walk: "91 / 100", vibe: "Family-Friendly & Creative" },
+      liberty: { title: "Liberty Village (West End)", desc: "Converted brick lofts, modern glass condos, walkable grocery & fitness studios, and direct Exhibition GO access to Union Station in 6 minutes.", avg: "$765K CAD", transit: "Exhibition GO + 504 King", walk: "94 / 100", vibe: "Urban & Walkable" },
+      midtown: { title: "Midtown — Yonge & Eglinton", desc: "Top-ranked public schools (Allenby, North Toronto CI), leafy detached streets, and Line 1 + Eglinton Crosstown transit hub.", avg: "$1.85M CAD", transit: "Line 1 Subway + Crosstown", walk: "89 / 100", vibe: "Established & Executive" },
+      highpark: { title: "High Park & Bloor West Village", desc: "400 acres of parkland, classic Edwardian character homes, European bakeries along Bloor St W, and strong long-term resale stability.", avg: "$1.78M CAD", transit: "Line 2 Subway (High Park)", walk: "88 / 100", vibe: "Leafy & Timeless" }
+    };
+    const hc = document.getElementById("hoodCard");
+    const render = (k) => {
+      const h = hoods[k];
+      hc.innerHTML = `
+        <div><h3 style="font-size:1.55rem; margin-bottom:10px;">${h.title}</h3><p style="color:var(--muted); margin:0 0 18px;">${h.desc}</p><a href="#valuation" style="color:var(--emerald); font-weight:700;">Get active &amp; off-market listings in ${h.title.split(" ")[0]} →</a></div>
+        <div class="hood-metrics">
+          <div class="hm"><strong>${h.avg}</strong><span>Typical Benchmark</span></div>
+          <div class="hm"><strong>${h.walk}</strong><span>Walk Score</span></div>
+          <div class="hm"><strong>${h.transit}</strong><span>TTC / GO Access</span></div>
+          <div class="hm"><strong>${h.vibe}</strong><span>Neighbourhood Feel</span></div>
+        </div>`;
+    };
+    render("leslieville");
+    document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active"); render(b.dataset.hood);
+    }));
+    document.getElementById("reForm").addEventListener("submit", (e) => {
+      e.preventDefault(); document.getElementById("reMsg").textContent = "Demo valuation requested! On a live realtor site, this delivers straight to your CRM or WhatsApp.";
+    });
+  </script>
+</body>
+</html>

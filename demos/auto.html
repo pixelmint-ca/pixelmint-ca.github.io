@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lakeshore Auto Care &amp; Detailing — Licensed Toronto Mechanics &amp; Ceramic Studio</title>
+  <meta name="description" content="Honest Ontario licensed mechanics, winter tire swaps & storage, and showroom ceramic detailing on Lake Shore Blvd W, Etobicoke / Toronto." />
+  <link rel="icon" type="image/jpeg" href="../assets/pixelmint-emblem.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo-bar.css" />
+  <style>
+    :root { --carbon: #0d1117; --panel: #161c26; --red: #ef4444; --red-d: #dc2626; --silver: #e5e7eb; --muted: #9ca3af; --border: rgba(255,255,255,0.09); }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Inter", sans-serif; background: var(--carbon); color: #f8fafc; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: "Syne", sans-serif; line-height: 1.08; letter-spacing: -0.02em; margin-top: 0; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+
+    .nav { background: rgba(13, 17, 23, 0.94); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; min-height: 76px; gap: 20px; }
+    .logo { font-family: "Syne", sans-serif; font-weight: 800; font-size: 1.28rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .logo span { color: var(--red); }
+    .nav-links { display: flex; gap: 24px; font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; border: 1px solid transparent; cursor: pointer; transition: transform 0.16s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-d); }
+    .btn-ghost { background: rgba(255,255,255,0.06); border-color: var(--border); color: #fff; }
+
+    /* Full-Width Garage Banner Hero */
+    .garage-hero {
+      position: relative;
+      min-height: 74vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 64px 0 56px;
+      background:
+        linear-gradient(90deg, rgba(13,17,23,0.92) 0%, rgba(13,17,23,0.62) 55%, rgba(13,17,23,0.35) 100%),
+        url("../assets/demo-auto-hero.jpg") center / cover no-repeat;
+    }
+    .garage-hero h1 { font-size: clamp(2.5rem, 5vw, 4.1rem); max-width: 15ch; margin-bottom: 16px; }
+    .garage-hero p { max-width: 54ch; color: #d1d5db; font-size: 1.06rem; margin: 0 0 28px; }
+    .pill { display: inline-block; background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; font-size: 0.78rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Transparency Strip */
+    .promise { background: var(--red); color: #fff; padding: 18px 0; font-weight: 700; font-size: 0.9rem; }
+    .promise-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+
+    .section { padding: 84px 0; }
+    .section-alt { background: var(--panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .kicker { display: inline-block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #fca5a5; margin-bottom: 10px; }
+    .head { max-width: 680px; margin: 0 auto 44px; text-align: center; }
+    .head h2 { font-size: clamp(1.95rem, 3.4vw, 2.8rem); margin-bottom: 10px; }
+    .head p { margin: 0; color: var(--muted); }
+
+    /* Two Divisions */
+    .div-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    .div-card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 34px; }
+    .div-card h3 { font-size: 1.55rem; margin-bottom: 10px; }
+    .div-card p { color: var(--muted); margin-bottom: 20px; }
+    .pkg-row { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--border); font-size: 0.94rem; }
+    .pkg-row strong { color: #fca5a5; }
+
+    /* Ontario Winter Guide */
+    .winter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .w-card { background: var(--carbon); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
+    .w-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .w-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    /* Brands */
+    .brands { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+    .brands span { background: var(--panel); border: 1px solid var(--border); padding: 8px 16px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; color: #d1d5db; }
+
+    /* Booking */
+    .book-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 38px; align-items: start; }
+    .info-card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 32px; }
+    .form-card { background: var(--carbon); border: 1px solid var(--border); border-radius: 20px; padding: 34px; }
+    .row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .row label { font-size: 0.84rem; font-weight: 600; color: var(--silver); }
+    .row input, .row select { padding: 11px 14px; border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; background: var(--panel); color: #fff; font-family: inherit; }
+    .msg { font-size: 0.88rem; font-weight: 600; color: #6ee7b7; margin-top: 10px; min-height: 1.2em; }
+    footer { border-top: 1px solid var(--border); padding: 36px 0; font-size: 0.88rem; color: var(--muted); }
+    .f-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 900px) { .div-grid, .winter-grid, .book-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="pm-demo-bar">
+    <div class="pm-demo-bar-inner">
+      <div class="pm-demo-left">
+        <span class="pm-demo-pill">Pixel Mint Live Demo · 07</span>
+        <span class="pm-demo-text">Toronto Auto Repair &amp; Ceramic Studio Concept · Dual-Division Layout</span>
+      </div>
+      <div class="pm-demo-actions">
+        <a href="../index.html#showcase" class="pm-demo-back">← All 10 Toronto Demos</a>
+        <a href="https://wa.me/14165550199?text=Hi%20Pixel%20Mint!%20I%20saw%20the%20Lakeshore%20Auto%20demo%20and%20want%20a%20website%20quote." target="_blank" rel="noopener noreferrer" class="pm-demo-cta">Get Free Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Lakeshore <span>Auto Care</span></a>
+      <nav class="nav-links">
+        <a href="#divisions">Services &amp; Rates</a>
+        <a href="#winter">Ontario Winter Care</a>
+        <a href="#book">Book a Bay</a>
+      </nav>
+      <a href="#book" class="btn btn-red">Book Service Bay</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="garage-hero">
+      <div class="container">
+        <span class="pill">2840 Lake Shore Blvd W · Etobicoke / Toronto</span>
+        <h1>Dealership Precision. Independent Shop Honesty.</h1>
+        <p>Before we turn a single bolt, we text you clear photos and video of your vehicle on the lift with an exact CAD quote. Licensed Ontario mechanics and showroom ceramic specialists under one spotless roof.</p>
+        <div class="cta-row">
+          <a href="#book" class="btn btn-red">Reserve a Service Bay</a>
+          <a href="tel:+14165550148" class="btn btn-ghost">Call Service Desk: (416) 555-0148</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="promise">
+      <div class="container promise-inner">
+        <span>✓ Digital Photo Inspection Texted to Your Phone</span>
+        <span>✓ 2-Year / 40,000 km Nationwide Warranty</span>
+        <span>✓ Overnight Key Drop-Off Box</span>
+        <span>✓ Same-Day Winter Tire Swaps</span>
+      </div>
+    </div>
+
+    <section class="section" id="divisions">
+      <div class="container">
+        <div class="head">
+          <span class="kicker">Two Specialized Bays</span>
+          <h2>Mechanical Reliability &amp; Paint Perfection</h2>
+          <p>Transparent CAD starting rates — zero surprise shop fees or pushy upsells.</p>
+        </div>
+        <div class="div-grid">
+          <div class="div-card">
+            <h3>Division 01 · Licensed Mechanical</h3>
+            <p>Factory-scheduled maintenance, brake jobs, suspension, and Ontario Safety Standards Certificates (SSC) for used cars.</p>
+            <div class="pkg-row"><span>Full Synthetic Oil + 40-Point Photo Check</span><strong>$89 CAD</strong></div>
+            <div class="pkg-row"><span>Seasonal Tire Swap (On Rims + Torque)</span><strong>$65 CAD</strong></div>
+            <div class="pkg-row"><span>Seasonal Tire Swap (Off Rims + Balance)</span><strong>$115 CAD</strong></div>
+            <div class="pkg-row"><span>Brake Service (Pads &amp; Coated Rotors)</span><strong>From $349 CAD</strong></div>
+            <div class="pkg-row"><span>Ontario Safety Certificate Inspection</span><strong>$139 CAD</strong></div>
+          </div>
+          <div class="div-card">
+            <h3>Division 02 · Detailing &amp; Ceramic</h3>
+            <p>Erase Toronto road salt, restore deep gloss, and protect your clear coat through four harsh Ontario seasons.</p>
+            <div class="pkg-row"><span>Interior Salt Extraction &amp; Steam Sanitize</span><strong>$165 CAD</strong></div>
+            <div class="pkg-row"><span>Full Showroom Interior + Exterior Detail</span><strong>$249 CAD</strong></div>
+            <div class="pkg-row"><span>1-Stage Paint Polish + 1-Yr Sealant</span><strong>$490 CAD</strong></div>
+            <div class="pkg-row"><span>5-Year Pro Ceramic Coating Package</span><strong>From $995 CAD</strong></div>
+            <div class="pkg-row"><span>Front-End PPF (Rock Chip Protection)</span><strong>Custom Quote</strong></div>
+          </div>
+        </div>
+        <div class="brands">
+          <span>Toyota &amp; Lexus</span><span>Honda &amp; Acura</span><span>BMW &amp; Mercedes</span><span>Audi &amp; VW</span><span>Mazda &amp; Subaru</span><span>Ford &amp; GM</span><span>Tesla &amp; Hybrids</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="winter">
+      <div class="container">
+        <div class="head">
+          <span class="kicker">Built for QEW &amp; Gardiner Drivers</span>
+          <h2>Beat Ontario Road Salt Before Rust Starts</h2>
+          <p>Toronto winters are brutal on brake calipers, wheel wells, and carpets. Our seasonal prep keeps your car running like new past 250,000 km.</p>
+        </div>
+        <div class="winter-grid">
+          <div class="w-card"><h3>Climate-Controlled Tire Hotel</h3><p>Live in a Toronto condo with no locker space? We wash, tag, and store your off-season tires for $95 CAD per season.</p></div>
+          <div class="w-card"><h3>Brake Caliper Salt Service</h3><p>Seized slider pins chew through new brake pads in one winter. We clean, lubricate, and protect every corner.</p></div>
+          <div class="w-card"><h3>Spring Salt-Stain Flush</h3><p>Hot-water carpet extraction neutralizes white winter salt rings before they permanently stiffen your floor mats.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="book">
+      <div class="container book-grid">
+        <div class="info-card">
+          <h3 style="font-size:1.5rem; margin-bottom:12px;">Easy Etobicoke Drop-Off</h3>
+          <p style="color:var(--muted);"><strong>2840 Lake Shore Blvd W, Etobicoke, ON</strong><br />3 minutes off the QEW &amp; Kipling, steps from Long Branch GO Station so you can commute straight downtown while we work.</p>
+          <p style="color:var(--muted); margin-top:16px;"><strong>Hours:</strong> Mon – Fri 7:30 AM – 6:00 PM · Sat 8:30 AM – 3:00 PM<br /><strong>Night Drop Box:</strong> Available 24/7</p>
+        </div>
+        <form class="form-card" id="autoForm">
+          <h3 style="font-size:1.5rem; margin-bottom:16px;">Book Your Service or Detail Bay</h3>
+          <div class="row"><label>Vehicle Year, Make &amp; Model</label><input type="text" placeholder="e.g., 2022 Mazda CX-5" required /></div>
+          <div class="row"><label>Your Name &amp; Phone</label><input type="text" placeholder="Kevin Patel · (416) 555-0192" required /></div>
+          <div class="row">
+            <label>Service Needed</label>
+            <select>
+              <option>Full Synthetic Oil + 40-Point Photo Check ($89 CAD)</option>
+              <option>Seasonal Tire Swap + Storage</option>
+              <option>Full Showroom Detail ($249 CAD)</option>
+              <option>Brakes / Ontario Safety Inspection / Diagnostic</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-red" style="width:100%;">Request Bay Appointment</button>
+          <p class="msg" id="autoMsg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container f-row">
+      <span><strong>Lakeshore Auto Care &amp; Detailing</strong> · Etobicoke / Toronto, ON</span>
+      <span>Sample Auto Shop Website Crafted by <a href="../index.html" style="color:#6ee7b7; font-weight:700;">Pixel Mint</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("autoForm").addEventListener("submit", (e) => {
+      e.preventDefault(); document.getElementById("autoMsg").textContent = "Demo bay requested! On a live shop site, this notifies your service desk immediately.";
+    });
+  </script>
+</body>
+</html>

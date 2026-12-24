@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maple Ledger CPA &amp; Advisory — Toronto Corporate Tax &amp; Cloud Bookkeeping</title>
+  <meta name="description" content="CPA Ontario licensed tax planning, corporate T2 returns, monthly cloud bookkeeping, and HST advisory for Canadian business owners." />
+  <link rel="icon" type="image/jpeg" href="../assets/pixelmint-emblem.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo-bar.css" />
+  <style>
+    :root { --navy: #0c2238; --gold: #a16207; --gold-soft: #fef9c3; --paper: #ffffff; --tint: #f5f7fa; --muted: #475569; --border: #dde4ec; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; color: var(--navy); background: var(--paper); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    h1, h2 { font-family: "Newsreader", Georgia, serif; line-height: 1.12; letter-spacing: -0.02em; margin-top: 0; font-weight: 700; }
+    h3 { font-family: "Plus Jakarta Sans", sans-serif; line-height: 1.25; margin-top: 0; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+
+    .nav { background: #fff; border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; min-height: 76px; gap: 20px; }
+    .logo { font-family: "Newsreader", serif; font-size: 1.45rem; font-weight: 700; }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 26px; font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 0.92rem; border: 1px solid transparent; cursor: pointer; transition: transform 0.16s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--navy); }
+
+    /* Executive Split Hero */
+    .exec-hero { padding: 64px 0 78px; background: linear-gradient(180deg, var(--tint) 0%, #fff 100%); border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 50px; align-items: center; }
+    .pill { display: inline-block; background: var(--gold-soft); color: #854d0e; font-size: 0.78rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+    .exec-hero h1 { font-size: clamp(2.4rem, 4.4vw, 3.6rem); margin-bottom: 18px; }
+    .exec-hero h1 em { font-style: italic; color: var(--gold); font-weight: 500; }
+    .exec-hero p { color: var(--muted); font-size: 1.04rem; margin: 0 0 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .photo-wrap { border-radius: 18px; overflow: hidden; box-shadow: 0 26px 54px -16px rgba(12, 34, 56, 0.24); }
+    .photo-wrap img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+
+    .section { padding: 84px 0; }
+    .section-tint { background: var(--tint); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .kicker { display: inline-block; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .head { max-width: 680px; margin: 0 auto 44px; text-align: center; }
+    .head h2 { font-size: clamp(2rem, 3.4vw, 2.85rem); margin-bottom: 10px; }
+    .head p { margin: 0; color: var(--muted); }
+
+    /* Packages */
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .pkg { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; }
+    .pkg-featured { border: 2px solid var(--navy); box-shadow: 0 20px 44px -16px rgba(12, 34, 56, 0.16); }
+    .fee { font-family: "Newsreader", serif; font-size: 1.75rem; font-weight: 700; color: var(--navy); margin: 10px 0; }
+    .pkg ul { padding-left: 18px; margin: 0 0 24px; color: var(--muted); font-size: 0.92rem; }
+    .pkg li { margin-bottom: 7px; }
+
+    /* CRA Deadlines Calendar */
+    .cra-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .cra { background: var(--navy); color: #e2e8f0; border-radius: 16px; padding: 24px; }
+    .cra-date { display: inline-block; background: rgba(254, 249, 195, 0.16); color: #fde047; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+    .cra h3 { color: #fff; font-size: 1.05rem; margin-bottom: 6px; }
+    .cra p { margin: 0; font-size: 0.86rem; color: #cbd5e1; }
+
+    /* Cloud Stack */
+    .stack-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+    .stack-bar span { background: #fff; border: 1px solid var(--border); padding: 9px 18px; border-radius: 999px; font-weight: 700; font-size: 0.86rem; color: var(--navy); }
+
+    /* Consult */
+    .consult-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 40px; align-items: start; }
+    .case-quote { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 14px; padding: 22px; margin-bottom: 14px; }
+    .case-quote p { margin: 0 0 8px; font-size: 0.93rem; color: var(--muted); }
+    .consult-box { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 34px; box-shadow: 0 18px 40px -14px rgba(12, 34, 56, 0.1); }
+    .row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .row label { font-size: 0.84rem; font-weight: 600; }
+    .row input, .row select { padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; }
+    .msg { font-size: 0.88rem; font-weight: 600; color: #059669; margin-top: 10px; min-height: 1.2em; }
+    footer { background: var(--navy); color: #cbd5e1; padding: 36px 0; font-size: 0.88rem; }
+    .f-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 920px) { .hero-grid, .pkg-grid, .cra-grid, .consult-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="pm-demo-bar">
+    <div class="pm-demo-bar-inner">
+      <div class="pm-demo-left">
+        <span class="pm-demo-pill">Pixel Mint Live Demo · 09</span>
+        <span class="pm-demo-text">Toronto CPA &amp; Tax Firm Concept · CRA Deadlines + Fixed CAD Plans</span>
+      </div>
+      <div class="pm-demo-actions">
+        <a href="../index.html#showcase" class="pm-demo-back">← All 10 Toronto Demos</a>
+        <a href="https://wa.me/14165550199?text=Hi%20Pixel%20Mint!%20I%20saw%20the%20Maple%20Ledger%20CPA%20demo%20and%20want%20a%20website%20quote." target="_blank" rel="noopener noreferrer" class="pm-demo-cta">Get Free Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Maple Ledger <span>CPA</span></a>
+      <nav class="nav-links">
+        <a href="#plans">CAD Plans</a>
+        <a href="#cra">CRA Calendar</a>
+        <a href="#consult">Discovery Call</a>
+      </nav>
+      <a href="#consult" class="btn btn-navy">Book 15-Min Call</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="exec-hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">CPA Ontario Licensed · Financial District &amp; Virtual Canada-Wide</span>
+          <h1>Proactive Canadian Tax Strategy — Not Just <em>April Paperwork</em>.</h1>
+          <p>We help incorporated Toronto consultants, medical clinics, local shops, and startups keep clean cloud books, optimize salary vs. dividends, and sleep soundly through every CRA deadline.</p>
+          <div class="cta-row">
+            <a href="#consult" class="btn btn-navy">Book Free 15-Min Call</a>
+            <a href="#plans" class="btn btn-outline">View Fixed CAD Plans</a>
+          </div>
+          <span style="font-size:0.84rem; color:var(--muted); font-weight:600;">Zero hourly surprise bills · Dedicated Toronto CPA partner · Paperless cloud workflow</span>
+        </div>
+        <div class="photo-wrap">
+          <img src="../assets/demo-accounting-hero.jpg" alt="Modern Toronto Financial District CPA boardroom and executive desk" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="plans">
+      <div class="container">
+        <div class="head">
+          <span class="kicker">Transparent Fixed-Fee Pricing</span>
+          <h2>Predictable CAD Plans for Every Stage of Growth</h2>
+          <p>No mystery retainers or 6-minute billing increments just to ask a quick HST question.</p>
+        </div>
+        <div class="pkg-grid">
+          <div class="pkg">
+            <div>
+              <span class="kicker">Individuals &amp; Sole Props</span>
+              <h3>Personal T1 &amp; Self-Employed</h3>
+              <div class="fee">From $185 CAD</div>
+              <ul>
+                <li>Employment, rental &amp; investment income</li>
+                <li>T2125 self-employed expense optimization</li>
+                <li>RRSP / FHSA / TFSA contribution planning</li>
+                <li>Direct CRA EFILE &amp; Notice of Assessment review</li>
+              </ul>
+            </div>
+            <a href="#consult" class="btn btn-outline">Book T1 Filing</a>
+          </div>
+          <div class="pkg pkg-featured">
+            <div>
+              <span class="kicker">Most Popular for Ontario SMBs</span>
+              <h3>Monthly Cloud Bookkeeping + HST</h3>
+              <div class="fee">From $325 / mo CAD</div>
+              <ul>
+                <li>Monthly Xero or QuickBooks Online reconciliation</li>
+                <li>Quarterly or annual Ontario HST filing</li>
+                <li>Payroll runs, ROEs &amp; WSIB remittances</li>
+                <li>Clean monthly P&amp;L and cash-flow dashboard</li>
+              </ul>
+            </div>
+            <a href="#consult" class="btn btn-navy">Start Monthly Plan</a>
+          </div>
+          <div class="pkg">
+            <div>
+              <span class="kicker">Incorporated Companies</span>
+              <h3>Corporate T2 &amp; Year-End Advisory</h3>
+              <div class="fee">From $1,450 CAD</div>
+              <ul>
+                <li>Notice to Reader / Compilation financials</li>
+                <li>Federal &amp; Ontario T2 Corporate Tax Return</li>
+                <li>Owner salary vs. dividend tax optimization</li>
+                <li>T4 / T5 slip preparation &amp; CRA representation</li>
+              </ul>
+            </div>
+            <a href="#consult" class="btn btn-outline">Discuss Corporate T2</a>
+          </div>
+        </div>
+        <div class="stack-bar">
+          <span>Xero Gold Partner</span><span>QuickBooks Online ProAdvisor</span><span>Dext Receipt Capture</span><span>Wagepoint Payroll</span><span>CRA Represent a Client</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="cra">
+      <div class="container">
+        <div class="head">
+          <span class="kicker">Never Pay a Late Penalty Again</span>
+          <h2>Key CRA &amp; Ontario Tax Deadlines We Track For You</h2>
+        </div>
+        <div class="cra-grid">
+          <div class="cra"><span class="cra-date">Feb 28</span><h3>T4 &amp; T5 Slips</h3><p>Annual payroll and dividend summary filings submitted cleanly before CRA penalties kick in.</p></div>
+          <div class="cra"><span class="cra-date">Apr 30</span><h3>Personal T1 &amp; Balances</h3><p>Personal return filing and tax payment deadline for Canadian residents and sole proprietors.</p></div>
+          <div class="cra"><span class="cra-date">Jun 15</span><h3>Self-Employed Filing</h3><p>Extended filing deadline for unincorporated business owners and spouses (balances due Apr 30).</p></div>
+          <div class="cra"><span class="cra-date">Year-End + 3/6 Mo</span><h3>Corporate T2 &amp; HST</h3><p>Taxes payable 3 months after fiscal year-end for CCPCs; T2 return filed within 6 months.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="consult">
+      <div class="container consult-grid">
+        <div>
+          <span class="kicker">Client Results</span>
+          <h2 style="font-size:2.2rem; margin-bottom:18px;">Trusted by 190+ Toronto Owners &amp; Professionals</h2>
+          <div class="case-quote">
+            <p>"Switching from our old shoebox accountant to Maple Ledger saved us over $9,400 in our first year just by restructuring our owner dividends and catching missed HST input tax credits."</p>
+            <strong>— Dr. Amir H., Toronto Dental Practice Owner</strong>
+          </div>
+          <div class="case-quote">
+            <p>"They set up our Ontario incorporation, Xero, and Wagepoint in one week. Every quarter we know our exact cash position and tax set-aside down to the dollar."</p>
+            <strong>— Lauren B., King West Agency Founder</strong>
+          </div>
+        </div>
+        <form class="consult-box" id="cpaForm">
+          <h3 style="font-size:1.5rem; margin-bottom:14px;">Book Your Free 15-Minute Discovery Call</h3>
+          <div class="row"><label>Your Name</label><input type="text" placeholder="Priya Nair" required /></div>
+          <div class="row"><label>Email or Phone</label><input type="text" placeholder="priya@company.ca" required /></div>
+          <div class="row">
+            <label>How Can We Help?</label>
+            <select>
+              <option>Corporate T2 Filing &amp; Tax Planning</option>
+              <option>Monthly Cloud Bookkeeping + HST</option>
+              <option>New Ontario Incorporation Advisory</option>
+              <option>Personal T1 / Rental / Self-Employed Return</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-navy" style="width:100%;">Request Discovery Call</button>
+          <p class="msg" id="cpaMsg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container f-row">
+      <span><strong>Maple Ledger CPA &amp; Advisory</strong> · 181 Bay St, Toronto, ON · CPA Ontario</span>
+      <span>Sample CPA Website Crafted by <a href="../index.html" style="color:#6ee7b7; font-weight:700;">Pixel Mint</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("cpaForm").addEventListener("submit", (e) => {
+      e.preventDefault(); document.getElementById("cpaMsg").textContent = "Demo call requested! On a live CPA site, this links straight to Calendly or your partner inbox.";
+    });
+  </script>
+</body>
+</html>

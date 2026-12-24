@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Yorkville — Boutique Hair &amp; Grooming Salon, Toronto</title>
+  <meta name="description" content="Editorial hair cuts, lived-in balayage, and modern grooming on Cumberland St in Bloor-Yorkville, Toronto." />
+  <link rel="icon" type="image/jpeg" href="../assets/pixelmint-emblem.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo-bar.css" />
+  <style>
+    :root { --ink: #151412; --gold: #b38748; --cream: #f8f5ef; --paper: #ffffff; --muted: #5c564e; --border: #e5ddd0; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Montserrat", sans-serif; background: var(--cream); color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; line-height: 1.04; margin-top: 0; font-weight: 700; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+
+    .nav { background: var(--cream); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; min-height: 76px; gap: 20px; }
+    .logo { font-family: "Cormorant Garamond", serif; font-size: 1.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 26px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 26px; border-radius: 2px; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid transparent; cursor: pointer; transition: all 0.18s ease; }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-dark:hover { background: var(--gold); }
+    .btn-line { background: transparent; border-color: var(--ink); color: var(--ink); }
+
+    /* Split-Bleed Fashion Lookbook Hero */
+    .lookbook-hero { display: grid; grid-template-columns: 1fr 1.05fr; min-height: 76vh; border-bottom: 1px solid var(--border); }
+    .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 64px 8% 64px 10%; background: var(--cream); }
+    .eyebrow { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+    .hero-left h1 { font-size: clamp(2.9rem, 5vw, 4.6rem); margin-bottom: 20px; }
+    .hero-left h1 em { font-style: italic; font-weight: 500; color: var(--gold); }
+    .hero-left p { color: var(--muted); font-size: 0.98rem; max-width: 46ch; margin: 0 0 32px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+    .hero-right { position: relative; min-height: 420px; }
+    .hero-right img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Brand Ribbon */
+    .brands { background: var(--ink); color: #e7dfd3; padding: 22px 0; text-align: center; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; }
+    .brands span { margin: 0 18px; display: inline-block; }
+
+    .section { padding: 88px 0; }
+    .section-white { background: var(--paper); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .head { max-width: 660px; margin: 0 auto 44px; text-align: center; }
+    .head h2 { font-size: clamp(2.3rem, 4vw, 3.4rem); margin-bottom: 10px; }
+    .head p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+
+    /* Philosophy */
+    .phil-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+    .phil { border-top: 2px solid var(--gold); padding-top: 22px; }
+    .phil h3 { font-size: 1.65rem; margin-bottom: 10px; }
+    .phil p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    /* Menu */
+    .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .tab { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 10px 22px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .menu-list { max-width: 920px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 44px; }
+    .m-row { border-bottom: 1px solid var(--border); padding-bottom: 16px; display: flex; justify-content: space-between; gap: 14px; }
+    .m-row h3 { font-size: 1.45rem; margin-bottom: 4px; }
+    .m-row p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+    .m-price { font-weight: 700; color: var(--gold); white-space: nowrap; font-size: 0.95rem; }
+
+    /* Artists */
+    .artists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .artist { background: var(--paper); border: 1px solid var(--border); padding: 30px; }
+    .artist-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; display: block; }
+    .artist h3 { font-size: 1.75rem; margin-bottom: 8px; }
+    .artist p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    /* Booking */
+    .book-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 44px; align-items: start; }
+    .info-panel { background: var(--ink); color: #e7dfd3; padding: 38px; }
+    .info-panel h3 { color: #fff; font-size: 2rem; margin-bottom: 14px; }
+    .info-panel p { color: #c9bfb0; font-size: 0.92rem; }
+    .form-panel { background: var(--paper); border: 1px solid var(--border); padding: 38px; }
+    .row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .row label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .row input, .row select { padding: 12px 14px; border: 1px solid var(--border); font-family: inherit; font-size: 0.92rem; }
+    .msg { font-size: 0.86rem; font-weight: 600; color: #059669; margin-top: 10px; min-height: 1.2em; }
+    footer { background: var(--ink); color: #c9bfb0; padding: 36px 0; font-size: 0.84rem; }
+    .f-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 920px) { .lookbook-hero, .phil-grid, .menu-list, .artists, .book-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="pm-demo-bar">
+    <div class="pm-demo-bar-inner">
+      <div class="pm-demo-left">
+        <span class="pm-demo-pill">Pixel Mint Live Demo · 04</span>
+        <span class="pm-demo-text">Toronto Hair Salon &amp; Grooming Concept · Editorial Lookbook Design</span>
+      </div>
+      <div class="pm-demo-actions">
+        <a href="../index.html#showcase" class="pm-demo-back">← All 10 Toronto Demos</a>
+        <a href="https://wa.me/14165550199?text=Hi%20Pixel%20Mint!%20I%20loved%20the%20Atelier%20Yorkville%20salon%20demo%20and%20want%20a%20quote." target="_blank" rel="noopener noreferrer" class="pm-demo-cta">Get Free Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Atelier <span>Yorkville</span></a>
+      <nav class="nav-links">
+        <a href="#ethos">Philosophy</a>
+        <a href="#menu">Services</a>
+        <a href="#artists">Stylists</a>
+        <a href="#book">Reserve</a>
+      </nav>
+      <a href="#book" class="btn btn-dark">Book a Chair</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="lookbook-hero">
+      <div class="hero-left">
+        <span class="eyebrow">118 Cumberland St · Bloor-Yorkville, Toronto</span>
+        <h1>Hair That Grows Out <em>Gracefully</em> Between Visits.</h1>
+        <p>
+          Toronto winters are tough on hair and busy schedules don't leave room for high-maintenance roots.
+          Our master stylists and barbers specialize in dimensional lived-in colour, bespoke dry cuts, and
+          unhurried hot-towel grooming — two minutes from Bay Station.
+        </p>
+        <div class="hero-cta">
+          <a href="#book" class="btn btn-dark">Reserve Appointment</a>
+          <a href="#menu" class="btn btn-line">CAD Service Menu</a>
+        </div>
+        <span style="font-size:0.82rem; color:var(--muted); font-weight:600;">★ 4.9 Google Reviews (540+ Toronto Clients) · Complimentary 15-Min Colour Consults</span>
+      </div>
+      <div class="hero-right">
+        <img src="../assets/demo-salon-hero.jpg" alt="Sunlit Atelier Yorkville luxury hair salon interior in Toronto" />
+      </div>
+    </section>
+
+    <div class="brands">
+      <span>Davines Sustainable Care</span> · <span>Oribe Styling</span> · <span>Olaplex Bond Repair</span> · <span>Ammonia-Free Gloss</span>
+    </div>
+
+    <section class="section" id="ethos">
+      <div class="container">
+        <div class="head">
+          <span class="eyebrow">The Atelier Standard</span>
+          <h2>No Rushed Chairs. No Surprise Add-Ons.</h2>
+          <p>We price transparently in CAD and walk you through the exact cost before we mix a single bowl of colour.</p>
+        </div>
+        <div class="phil-grid">
+          <div class="phil">
+            <h3>True Consultation First</h3>
+            <p>Every appointment starts with a real conversation about your hair texture, morning routine, and how often you actually want to visit the salon.</p>
+          </div>
+          <div class="phil">
+            <h3>Toronto Winter Hair Care</h3>
+            <p>Dry indoor heating and Lake Ontario wind strip moisture fast. Every colour service includes a bond-building hydration mask at the basin.</p>
+          </div>
+          <div class="phil">
+            <h3>Complimentary Fringe Trims</h3>
+            <p>Existing clients can pop in anytime between cuts for a quick 10-minute bang or neckline tidy on the house.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="menu">
+      <div class="container">
+        <div class="head">
+          <span class="eyebrow">Transparent CAD Pricing</span>
+          <h2>Salon &amp; Grooming Service Menu</h2>
+          <p>All haircuts include a relaxing scalp-massage wash and tailored blowout or style.</p>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-tab="cuts">Cuts &amp; Styling</button>
+          <button class="tab" data-tab="colour">Colour &amp; Balayage</button>
+          <button class="tab" data-tab="grooming">Barber &amp; Grooming</button>
+          <button class="tab" data-tab="treatments">Treatments</button>
+        </div>
+        <div class="menu-list" id="salonGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="artists">
+      <div class="container">
+        <div class="head">
+          <span class="eyebrow">Master Craftsmen</span>
+          <h2>Meet the Artists Behind the Chair</h2>
+        </div>
+        <div class="artists">
+          <div class="artist">
+            <span class="artist-tag">Creative Director · 14 Yrs</span>
+            <h3>Camille Bouchard</h3>
+            <p>Trained in Montreal and Paris. Known across Yorkville for seamless French-girl bobs and sunlit bronde balayage that looks effortless at month four.</p>
+          </div>
+          <div class="artist">
+            <span class="artist-tag">Master Colourist · 10 Yrs</span>
+            <h3>Priya Deshmukh</h3>
+            <p>Specialist in dimensional brunette colour, high-lift blonding on dark hair without brassiness, and gentle colour corrections.</p>
+          </div>
+          <div class="artist">
+            <span class="artist-tag">Head Barber · 11 Yrs</span>
+            <h3>Marcus Reid</h3>
+            <p>Precision scissor tapers, crisp skin fades, and relaxing eucalyptus hot-towel straight-razor shaves for Bay Street and King West regulars.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="book">
+      <div class="container book-grid">
+        <div class="info-panel">
+          <h3>Visit Us in Yorkville</h3>
+          <p><strong>118 Cumberland St, Suite 201, Toronto, ON</strong><br />Steps from Bay Subway Station (Line 2) with underground parking across the street.</p>
+          <p style="margin-top:18px;"><strong>Hours:</strong><br />Tue – Fri: 9:30 AM – 8:00 PM<br />Sat – Sun: 9:00 AM – 6:00 PM<br />Mon: Closed</p>
+          <p style="margin-top:18px;">Prefer to text a photo of your hair goal first? Message us on WhatsApp or call <strong>(416) 555-0164</strong>.</p>
+        </div>
+        <form class="form-panel" id="salonForm">
+          <h3 style="font-size:2rem; margin-bottom:14px;">Reserve Your Appointment</h3>
+          <div class="row"><label>Your Name</label><input type="text" placeholder="Sophia Laurent" required /></div>
+          <div class="row"><label>Phone / WhatsApp</label><input type="tel" placeholder="(416) 555-0190" required /></div>
+          <div class="row">
+            <label>Desired Service</label>
+            <select>
+              <option>Signature Cut &amp; Blowout ($85 CAD)</option>
+              <option>Lived-In Balayage + Gloss ($245 CAD)</option>
+              <option>Precision Skin Fade &amp; Beard ($65 CAD)</option>
+              <option>Complimentary 15-Min Colour Consultation</option>
+            </select>
+          </div>
+          <div class="row"><label>Preferred Stylist</label><select><option>First Available Senior Stylist</option><option>Camille Bouchard</option><option>Priya Deshmukh</option><option>Marcus Reid (Barber)</option></select></div>
+          <button type="submit" class="btn btn-dark" style="width:100%;">Request Chair Time</button>
+          <p class="msg" id="salonMsg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container f-row">
+      <span><strong>Atelier Yorkville</strong> · 118 Cumberland St, Toronto, ON</span>
+      <span>Sample Salon Website Crafted by <a href="../index.html" style="color:#6ee7b7; font-weight:700;">Pixel Mint</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const data = {
+      cuts: [
+        { name: "Signature Cut & Blowout", desc: "Consultation, scalp-massage wash, precision cut & style.", price: "$85 CAD" },
+        { name: "Curly & Textured Dry Cut", desc: "Curl-by-curl shaping tailored to natural movement.", price: "$98 CAD" },
+        { name: "Luxury Signature Blowout", desc: "Polished volume or soft waves that last all weekend.", price: "$58 CAD" },
+        { name: "Editorial / Bridal Updo", desc: "Modern chignon or sleek Hollywood waves.", price: "$125 CAD" }
+      ],
+      colour: [
+        { name: "Lived-In Balayage", desc: "Hand-painted ribbons, custom gloss toner & Olaplex.", price: "$245+ CAD" },
+        { name: "Root Touch-Up & Gloss", desc: "Seamless grey coverage with mirror-shine glaze.", price: "$118 CAD" },
+        { name: "Full Foil Highlights", desc: "Bright multi-dimensional blonde or bronde.", price: "$225+ CAD" },
+        { name: "Tone Refresh Gloss", desc: "Cancel brassiness and revive shine in 45 minutes.", price: "$78 CAD" }
+      ],
+      grooming: [
+        { name: "Executive Scissor Cut", desc: "Tailored taper, wash, hot towel & style.", price: "$52 CAD" },
+        { name: "Skin Fade & Beard Sculpt", desc: "Zero-gap fade with crisp razor line-up.", price: "$65 CAD" },
+        { name: "Hot-Towel Razor Shave", desc: "Eucalyptus steam towels, rich lather & soothing balm.", price: "$48 CAD" },
+        { name: "10-Min Grey Blending", desc: "Natural salt-and-pepper tone blend.", price: "$42 CAD" }
+      ],
+      treatments: [
+        { name: "Olaplex Bond Rebuild Ritual", desc: "Restores broken disulphide bonds after colouring.", price: "$55 CAD" },
+        { name: "Keratin Humidity Shield", desc: "Eliminates Toronto summer frizz for 12–16 weeks.", price: "$295 CAD" },
+        { name: "Winter Scalp Detox Spa", desc: "Exfoliating steam massage for dry, flaky scalps.", price: "$65 CAD" },
+        { name: "Gloss & Deep Mask Express", desc: "Instant glass-hair softness in 30 minutes.", price: "$60 CAD" }
+      ]
+    };
+    const g = document.getElementById("salonGrid");
+    const render = (k) => { g.innerHTML = data[k].map((s) => `<div class="m-row"><div><h3>${s.name}</h3><p>${s.desc}</p></div><div class="m-price">${s.price}</div></div>`).join(""); };
+    render("cuts");
+    document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active"); render(b.dataset.tab);
+    }));
+    document.getElementById("salonForm").addEventListener("submit", (e) => {
+      e.preventDefault(); document.getElementById("salonMsg").textContent = "Demo booking sent! On a live salon site, this connects straight to Fresha, Vagaro, or WhatsApp.";
+    });
+  </script>
+</body>
+</html>

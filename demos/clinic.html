@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northline Dental &amp; Wellness — Midtown Toronto Family &amp; Cosmetic Dentistry</title>
+  <meta name="description" content="Calm, modern dental care at Yonge & Eglinton, Toronto. Direct insurance billing, CDCP accepted, evening & Saturday hours." />
+  <link rel="icon" type="image/jpeg" href="../assets/pixelmint-emblem.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo-bar.css" />
+  <style>
+    :root {
+      --teal: #0b3b49;
+      --teal-soft: #155e75;
+      --mint: #10b981;
+      --mist: #f2f8f9;
+      --sand: #f9f7f3;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #d9e7ea;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; color: var(--ink); background: #fff; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    h1, h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; line-height: 1.06; letter-spacing: -0.01em; margin-top: 0; }
+    h3, h4 { font-family: "Plus Jakarta Sans", sans-serif; line-height: 1.25; margin-top: 0; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+
+    .nav { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; min-height: 76px; gap: 20px; }
+    .logo { font-weight: 800; font-size: 1.15rem; color: var(--teal); display: inline-flex; align-items: center; gap: 10px; }
+    .logo-dot { width: 11px; height: 11px; border-radius: 50%; background: linear-gradient(135deg, var(--teal-soft), var(--mint)); }
+    .nav-links { display: flex; gap: 26px; font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover { color: var(--teal); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 26px; border-radius: 999px; font-weight: 600; font-size: 0.92rem; border: 1px solid transparent; cursor: pointer; transition: transform 0.16s ease, background 0.16s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: #072933; }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--teal); }
+
+    /* Centered Architectural Hero + Panoramic Image */
+    .arch-hero { padding: 68px 0 42px; text-align: center; background: linear-gradient(180deg, var(--mist) 0%, #fff 78%); }
+    .pill { display: inline-block; background: #dff2f0; color: var(--teal); font-size: 0.8rem; font-weight: 700; padding: 6px 16px; border-radius: 999px; margin-bottom: 20px; }
+    .arch-hero h1 { font-size: clamp(2.8rem, 5.5vw, 4.7rem); color: var(--teal); max-width: 18ch; margin: 0 auto 18px; }
+    .arch-hero h1 em { font-style: italic; color: var(--teal-soft); }
+    .arch-lead { max-width: 60ch; margin: 0 auto 30px; color: var(--muted); font-size: 1.06rem; }
+    .hero-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 42px; }
+    .panoramic { border-radius: 26px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 30px 60px -20px rgba(11, 59, 73, 0.22); max-height: 500px; }
+    .panoramic img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Direct Billing Bar */
+    .ins-bar { background: var(--teal); color: #e2f1f4; padding: 22px 0; }
+    .ins-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.88rem; }
+    .ins-logos { display: flex; flex-wrap: wrap; gap: 18px; font-weight: 700; color: #99f6e4; }
+
+    .section { padding: 86px 0; }
+    .section-sand { background: var(--sand); border-top: 1px solid #ebe5da; border-bottom: 1px solid #ebe5da; }
+    .section-mist { background: var(--mist); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .kicker { display: inline-block; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-soft); margin-bottom: 10px; }
+    .head { max-width: 680px; margin-bottom: 44px; }
+    .head.center { margin: 0 auto 44px; text-align: center; }
+    .head h2 { font-size: clamp(2.2rem, 4vw, 3.3rem); color: var(--teal); margin-bottom: 10px; }
+    .head p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+
+    /* Care Pathways Tabs */
+    .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+    .tab { background: #fff; border: 1px solid var(--border); color: var(--muted); padding: 10px 20px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .tab.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .care-panel { background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 38px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center; box-shadow: 0 18px 40px -16px rgba(11, 59, 73, 0.1); }
+    .care-panel h3 { font-size: 1.5rem; color: var(--teal); margin-bottom: 10px; }
+    .care-panel p { color: var(--muted); margin: 0 0 18px; }
+    .care-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .care-list li { padding-left: 24px; position: relative; font-size: 0.95rem; }
+    .care-list li::before { content: "✓"; position: absolute; left: 0; color: var(--mint); font-weight: 800; }
+
+    /* First Visit Journey */
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .step { background: #fff; border: 1px solid #ebe5da; border-radius: 18px; padding: 26px; }
+    .step-n { font-size: 0.8rem; font-weight: 800; color: var(--teal-soft); background: var(--mist); padding: 4px 10px; border-radius: 8px; display: inline-block; margin-bottom: 14px; }
+    .step h3 { font-size: 1.08rem; color: var(--teal); margin-bottom: 8px; }
+    .step p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    /* Comforts + Team */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 28px; }
+    .card h3 { font-size: 1.12rem; color: var(--teal); margin-bottom: 8px; }
+    .card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    .doc-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .avatar { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, var(--teal), var(--teal-soft)); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+
+    /* FAQ + Booking */
+    .book-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 40px; align-items: start; }
+    details { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; }
+    summary { cursor: pointer; font-weight: 700; color: var(--teal); }
+    details p { margin: 10px 0 0; font-size: 0.92rem; color: var(--muted); }
+    .form-card { background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: 34px; box-shadow: 0 20px 44px -16px rgba(11, 59, 73, 0.12); }
+    .row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .row label { font-size: 0.84rem; font-weight: 600; color: var(--teal); }
+    .row input, .row select { padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; }
+    .msg { font-size: 0.88rem; font-weight: 600; color: var(--mint); margin-top: 10px; min-height: 1.2em; }
+
+    footer { background: var(--teal); color: #d1e8ec; padding: 38px 0; font-size: 0.88rem; }
+    .f-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 900px) { .care-panel, .steps, .grid-3, .book-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="pm-demo-bar">
+    <div class="pm-demo-bar-inner">
+      <div class="pm-demo-left">
+        <span class="pm-demo-pill">Pixel Mint Live Demo · 02</span>
+        <span class="pm-demo-text">Toronto Dental Clinic Concept · Custom / Catalog Package</span>
+      </div>
+      <div class="pm-demo-actions">
+        <a href="../index.html#showcase" class="pm-demo-back">← All 10 Toronto Demos</a>
+        <a href="https://wa.me/14165550199?text=Hi%20Pixel%20Mint!%20I%20saw%20the%20Northline%20Dental%20demo%20and%20want%20a%20website%20quote." target="_blank" rel="noopener noreferrer" class="pm-demo-cta">Get Free Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo"><span class="logo-dot"></span> Northline Dental &amp; Wellness</a>
+      <nav class="nav-links">
+        <a href="#care">Treatments</a>
+        <a href="#journey">First Visit</a>
+        <a href="#team">Our Doctors</a>
+        <a href="#book">Book Online</a>
+      </nav>
+      <a href="#book" class="btn btn-teal">Book Appointment</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Centered Architectural Hero -->
+    <section class="arch-hero">
+      <div class="container">
+        <span class="pill">Yonge &amp; Eglinton · Accepting New Patients &amp; Emergencies</span>
+        <h1>A Dental Visit That Feels <em>Calm, Clear,</em> and Never Rushed.</h1>
+        <p class="arch-lead">
+          We built Northline for Torontonians who've been putting off the dentist. Transparent Ontario Fee Guide pricing,
+          direct insurance billing, evening and Saturday appointments, and a sunlit studio two minutes from Eglinton Station.
+        </p>
+        <div class="hero-cta">
+          <a href="#book" class="btn btn-teal">Request Your Visit</a>
+          <a href="tel:+14165550188" class="btn btn-outline">Same-Day Emergency: (416) 555-0188</a>
+        </div>
+        <div class="panoramic">
+          <img src="../assets/demo-clinic-hero.jpg" alt="Sunlit oak and white marble reception lounge at Northline Dental Midtown Toronto" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Insurance Strip -->
+    <div class="ins-bar">
+      <div class="container ins-inner">
+        <span>We bill your insurer directly &amp; follow the current Ontario Dental Association Fee Guide:</span>
+        <div class="ins-logos">
+          <span>Sun Life</span><span>Manulife</span><span>Canada Life</span><span>Green Shield</span><span>CDCP Accepted</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Care Pathways -->
+    <section class="section section-mist" id="care">
+      <div class="container">
+        <div class="head center">
+          <span class="kicker">Care Built Around You</span>
+          <h2>What Brings You In Today?</h2>
+          <p>Select a care pathway below to see exactly what's included, with plain-English explanations and zero upsell pressure.</p>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-care="new">New Patient &amp; Hygiene</button>
+          <button class="tab" data-care="invisalign">Invisalign® &amp; Cosmetic</button>
+          <button class="tab" data-care="emergency">Same-Day Emergency</button>
+          <button class="tab" data-care="family">Kids &amp; Family</button>
+        </div>
+        <div class="care-panel" id="carePanel"></div>
+      </div>
+    </section>
+
+    <!-- Your First Visit Step by Step -->
+    <section class="section section-sand" id="journey">
+      <div class="container">
+        <div class="head center">
+          <span class="kicker">Zero Anxiety, Zero Surprises</span>
+          <h2>What Your First 60 Minutes Look Like</h2>
+          <p>Even if it's been five years since your last cleaning, you will never be lectured here. Just honest answers and a plan that respects your budget.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="step-n">01</span><h3>Warm Welcome &amp; Tea</h3><p>Check in digitally on your phone before arriving — no clipboard stacks in our waiting lounge.</p></div>
+          <div class="step"><span class="step-n">02</span><h3>3D Scan &amp; Gentle Photos</h3><p>Low-radiation digital X-rays and an iTero 3D scan so you see your teeth clearly on screen with your doctor.</p></div>
+          <div class="step"><span class="step-n">03</span><h3>Comfort-First Cleaning</h3><p>Warm-water ultrasonic scaling, ceiling Netflix with noise-cancelling headphones, and heated neck pillows.</p></div>
+          <div class="step"><span class="step-n">04</span><h3>Clear Written Plan</h3><p>We verify your insurance coverage on the spot and show any out-of-pocket CAD estimate before you decide.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clinical Team -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="head center">
+          <span class="kicker">Ontario-Licensed Practitioners</span>
+          <h2>Meet the Doctors Behind Your Smile</h2>
+          <p>Trained at top Canadian dental faculties and committed to gentle, conservative dentistry.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="doc-top"><div class="avatar">ST</div><div><h3>Dr. Sarah Tremblay, DDS</h3><span style="font-size:0.84rem; color:var(--teal-soft); font-weight:600;">Lead Dentist · U of T</span></div></div>
+            <p>12+ years in Midtown Toronto specializing in restorative care, gentle family visits, and helping anxious patients feel completely at ease.</p>
+          </div>
+          <div class="card">
+            <div class="doc-top"><div class="avatar">RM</div><div><h3>Dr. Rohan Mehta, DMD</h3><span style="font-size:0.84rem; color:var(--teal-soft); font-weight:600;">Invisalign® &amp; Implants</span></div></div>
+            <p>McGill University graduate focused on clear aligner orthodontics, digital smile design, and conservative porcelain restorations.</p>
+          </div>
+          <div class="card">
+            <div class="doc-top"><div class="avatar">EL</div><div><h3>Emily Lin, RDH</h3><span style="font-size:0.84rem; color:var(--teal-soft); font-weight:600;">Lead Dental Hygienist</span></div></div>
+            <p>Known across Yonge &amp; Eglinton for the gentlest cleanings in the neighbourhood — especially for sensitive gums and first-time kids.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Appointment Booking -->
+    <section class="section section-mist" id="book">
+      <div class="container book-grid">
+        <div>
+          <span class="kicker">Patient Questions</span>
+          <h2 style="font-size:2.4rem; color:var(--teal); margin-bottom:20px;">Good to Know Before You Visit</h2>
+          <details open>
+            <summary>Do you accept the Canadian Dental Care Plan (CDCP)?</summary>
+            <p>Yes — we proudly welcome CDCP patients alongside all private employer plans (Sun Life, Manulife, Canada Life, Green Shield, Desjardins, and Blue Cross).</p>
+          </details>
+          <details>
+            <summary>Are you open evenings and Saturdays?</summary>
+            <p>Yes! We stay open until 8:00 PM on Tuesdays and Thursdays, plus 9:00 AM – 3:00 PM every Saturday so you don't have to miss work.</p>
+          </details>
+          <details>
+            <summary>How close are you to TTC / parking?</summary>
+            <p>We're at 2340 Yonge St, Suite 302 — a 2-minute walk north of Eglinton Subway Station (Line 1) with Green P parking directly behind the building.</p>
+          </details>
+        </div>
+
+        <form class="form-card" id="clinicForm">
+          <h3>Request Your Appointment</h3>
+          <p style="color:var(--muted); font-size:0.92rem; margin-top:0;">Our front desk confirms online requests within 2 business hours.</p>
+          <div class="row"><label>Patient Full Name</label><input type="text" placeholder="David Brooks" required /></div>
+          <div class="row"><label>Phone Number</label><input type="tel" placeholder="(416) 555-0100" required /></div>
+          <div class="row">
+            <label>Reason for Visit</label>
+            <select>
+              <option>New Patient Exam &amp; Gentle Cleaning</option>
+              <option>Same-Day Dental Emergency</option>
+              <option>Complimentary Invisalign® 3D Consult</option>
+              <option>Kids / Family Checkup</option>
+            </select>
+          </div>
+          <div class="row">
+            <label>Preferred Time</label>
+            <select>
+              <option>Weekday Morning (8 AM – 12 PM)</option>
+              <option>Tue / Thu Evening (5 PM – 8 PM)</option>
+              <option>Saturday (9 AM – 3 PM)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-teal" style="width:100%;">Submit Appointment Request</button>
+          <p class="msg" id="clinicMsg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container f-row">
+      <span><strong>Northline Dental &amp; Wellness</strong> · 2340 Yonge St, Suite 302, Toronto, ON</span>
+      <span>Sample Clinic Website Crafted by <a href="../index.html" style="color:#6ee7b7; font-weight:700;">Pixel Mint</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const pathways = {
+      new: {
+        title: "Comprehensive New Patient Exam & Gentle Hygiene",
+        desc: "A calm, judgment-free baseline for your oral health. We take the time to listen, show you high-res photos on screen, and tailor your hygiene schedule to your actual needs.",
+        items: ["Full periodontal & oral cancer screening", "Low-radiation digital X-rays & 3D iTero scan", "Warm-water ultrasonic cleaning & gentle polish", "Direct insurance submission before you leave"]
+      },
+      invisalign: {
+        title: "Invisalign® Clear Aligners & Natural Cosmetic Dentistry",
+        desc: "Straighten or brighten your smile without looking overdone. Preview your future smile in 3D during a complimentary 20-minute consultation.",
+        items: ["Complimentary 3D digital Invisalign® simulation", "0% interest monthly CAD payment plans available", "In-office Philips Zoom! whitening for sensitive teeth", "Conservative composite bonding & porcelain veneers"]
+      },
+      emergency: {
+        title: "Same-Day Emergency Relief in Midtown Toronto",
+        desc: "Woke up with a throbbing toothache, chipped front tooth, or lost crown? We reserve dedicated morning and afternoon emergency slots every single day.",
+        items: ["Call before 10 AM for guaranteed same-day assessment", "Immediate pain relief, temporary or permanent repair", "Clear upfront Ontario Fee Guide estimate before treatment", "Direct insurance billing & calm sedation options"]
+      },
+      family: {
+        title: "Stress-Free Visits for Toddlers, Teens & Parents",
+        desc: "Book the whole family side-by-side in adjacent rooms. Ceiling cartoons, gentle pace, and positive reinforcement build lifelong dental confidence.",
+        items: ["First-visit happy checkups starting at age 1", "Side-by-side sibling & parent appointments", "Custom sports mouthguards for Toronto hockey & soccer", "Cavity-preventing sealants & fluoride-free options"]
+      }
+    };
+    const panel = document.getElementById("carePanel");
+    const render = (k) => {
+      const d = pathways[k];
+      panel.innerHTML = `
+        <div><h3>${d.title}</h3><p>${d.desc}</p><a href="#book" class="btn btn-teal">Book This Visit →</a></div>
+        <ul class="care-list">${d.items.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+    };
+    render("new");
+    document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active"); render(b.dataset.care);
+    }));
+    document.getElementById("clinicForm").addEventListener("submit", (e) => {
+      e.preventDefault(); document.getElementById("clinicMsg").textContent = "Demo request submitted! On a live clinic site, this alerts your front desk immediately.";
+    });
+  </script>
+</body>
+</html>

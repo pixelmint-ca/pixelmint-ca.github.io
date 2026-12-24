@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maya Patel — Senior Product Designer Portfolio (Pixel Mint Demo)</title>
+  <meta name="description" content="Sample Personal Career & Resume Portfolio website demo built by Pixel Mint for Canadian professionals." />
+  <link rel="icon" type="image/jpeg" href="../assets/pixelmint-emblem.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="demo-bar.css" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --indigo: #4f46e5;
+      --cyan: #06b6d4;
+      --mint: #10b981;
+      --grad: linear-gradient(100deg, #4f46e5 0%, #2563eb 40%, #06b6d4 72%, #10b981 100%);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(79, 70, 229, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.1), transparent 38%),
+        var(--bg);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin-top: 0;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+
+    /* Nav */
+    .p-nav {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .p-nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 70px;
+      gap: 16px;
+    }
+    .p-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 1.12rem;
+    }
+    .p-monogram {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--grad);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.45);
+    }
+    .p-links { display: flex; gap: 26px; font-size: 0.9rem; font-weight: 600; color: var(--slate); }
+    .p-links a:hover { color: var(--indigo); }
+
+    /* Hero */
+    .hero { padding: 64px 0 58px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .avail {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(236, 253, 245, 0.92);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+    }
+    .hero h1 { font-size: clamp(2.25rem, 4.3vw, 3.35rem); font-weight: 800; margin-bottom: 18px; }
+    .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { font-size: 1.06rem; color: var(--slate); margin: 0 0 28px; max-width: 52ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 999px; font-weight: 600; font-size: 0.93rem;
+      border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-dark {
+      background: var(--ink); color: #fff;
+      box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.42);
+    }
+    .btn-light {
+      background: rgba(255, 255, 255, 0.92); border-color: var(--border); color: var(--ink);
+    }
+    .btn-light:hover { border-color: #cbd5e1; background: #fff; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .hero-stats strong { display: block; font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.25rem; color: var(--ink); }
+    .hero-stats span { font-size: 0.8rem; color: var(--muted); }
+
+    .hero-visual {
+      position: relative;
+      border-radius: 24px;
+      padding: 12px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(236,253,245,0.65));
+      border: 1px solid rgba(79, 70, 229, 0.16);
+      box-shadow: 0 28px 60px -16px rgba(15, 23, 42, 0.18);
+    }
+    .hero-visual img {
+      width: 100%;
+      border-radius: 16px;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+    }
+    .float-pill {
+      position: absolute;
+      bottom: -16px;
+      left: 20px;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 0.82rem;
+      box-shadow: 0 16px 32px -10px rgba(15, 23, 42, 0.4);
+    }
+    .float-pill strong { color: #6ee7b7; display: block; font-size: 0.86rem; }
+
+    /* Sections */
+    .section { padding: 62px 0; }
+    .kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--indigo);
+      margin-bottom: 8px;
+    }
+    .section-head { margin-bottom: 30px; }
+    .section-head h2 { font-size: clamp(1.65rem, 3vw, 2.2rem); margin-bottom: 8px; }
+    .section-head p { margin: 0; color: var(--muted); max-width: 58ch; }
+
+    /* Case Studies */
+    .cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 24px -10px rgba(15, 23, 42, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .case-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 44px -14px rgba(15, 23, 42, 0.16);
+      border-color: rgba(79, 70, 229, 0.35);
+    }
+    .case-banner {
+      padding: 22px 24px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 126px;
+    }
+    .cb-1 { background: linear-gradient(135deg, #0f172a 0%, #312e81 60%, #4f46e5 100%); }
+    .cb-2 { background: linear-gradient(135deg, #0f4c5c 0%, #0d9488 65%, #10b981 100%); }
+    .cb-3 { background: linear-gradient(135deg, #1e293b 0%, #0284c7 65%, #06b6d4 100%); }
+    .case-banner small { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85; font-weight: 700; }
+    .metric { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.7rem; font-weight: 800; }
+    .case-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+    .case-body h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .case-body p { margin: 0 0 18px; font-size: 0.92rem; color: var(--slate); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span { background: #f1f5f9; color: #334155; font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+
+    /* Timeline & Skills Split */
+    .split-2 { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: start; }
+    .timeline { display: flex; flex-direction: column; gap: 14px; }
+    .role {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--indigo);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .role strong { display: block; font-size: 1.04rem; margin-bottom: 4px; }
+    .role span { color: var(--slate); font-size: 0.9rem; }
+    .role-date {
+      background: #eef2ff;
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      height: fit-content;
+    }
+
+    .skills-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.06);
+    }
+    .skills-panel h3 { font-size: 1.15rem; margin-bottom: 14px; }
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skills-wrap span {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+
+    /* Recruiter CTA */
+    .recruiter-box {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #064e3b 100%);
+      color: #e2e8f0;
+      border-radius: 24px;
+      padding: 40px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      box-shadow: 0 24px 50px -16px rgba(15, 23, 42, 0.38);
+    }
+    .recruiter-box h2 { color: #fff; font-size: clamp(1.5rem, 2.8vw, 2rem); margin-bottom: 8px; }
+    .recruiter-box p { margin: 0; color: #cbd5e1; max-width: 52ch; }
+
+    footer { padding: 34px 0; font-size: 0.86rem; color: var(--muted); text-align: center; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .cases, .split-2 { grid-template-columns: 1fr; }
+      .p-links { display: none; }
+      .float-pill { position: static; margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pm-demo-bar">
+    <div class="pm-demo-bar-inner">
+      <div class="pm-demo-left">
+        <span class="pm-demo-pill">Pixel Mint Live Demo</span>
+        <span class="pm-demo-text">Personal Career &amp; Resume Portfolio Sample · Built in 5 days</span>
+      </div>
+      <div class="pm-demo-actions">
+        <a href="../index.html#careers" class="pm-demo-back">← Back to Pixel Mint</a>
+        <a
+          href="https://wa.me/14165550199?text=Hi%20Pixel%20Mint!%20I%20saw%20the%20Career%20Portfolio%20demo%20and%20want%20one%20for%20my%20job%20search."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pm-demo-cta"
+        >Get Free Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="p-nav">
+    <div class="container p-nav-inner">
+      <a href="#" class="p-brand">
+        <span class="p-monogram">MP</span>
+        Maya Patel
+      </a>
+      <nav class="p-links">
+        <a href="#work">Case Studies</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="avail"><span class="dot"></span> Open to Senior Product Design Roles · Toronto / Remote Canada</div>
+          <h1>Designing <span class="grad">Simple, High-Trust</span> Fintech &amp; SaaS Products.</h1>
+          <p>
+            I'm Maya Patel — a Toronto-based Senior Product Designer with 7+ years turning complex
+            checkout, onboarding, and B2B workflows into measurable revenue growth.
+          </p>
+          <div class="cta-row">
+            <a href="#contact" class="btn btn-dark">Contact for Interviews</a>
+            <button type="button" class="btn btn-light" onclick="window.print()">Download / Print CV</button>
+          </div>
+          <div class="hero-stats">
+            <div><strong>7+ Years</strong><span>Product &amp; UX</span></div>
+            <div><strong>18,000+</strong><span>Canadian SMBs served</span></div>
+            <div><strong>WCAG AA</strong><span>Accessible systems</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="../assets/demo-career-hero.jpg" alt="Fintech analytics dashboard and mobile checkout UI designed by Maya Patel" />
+          <div class="float-pill">
+            <strong>Featured Impact: +34% Checkout Conversion</strong>
+            NorthPay CAD Merchant Dashboard &amp; iOS Checkout
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="section-head">
+        <span class="kicker">Selected Work</span>
+        <h2>Product Case Studies Built for Business Outcomes</h2>
+        <p>Every project pairs qualitative user research with measurable conversion and retention gains.</p>
+      </div>
+      <div class="cases">
+        <article class="case-card">
+          <div class="case-banner cb-1">
+            <small>NorthPay Canada · Fintech</small>
+            <div class="metric">+34% Conversion</div>
+          </div>
+          <div class="case-body">
+            <div>
+              <h3>NorthPay Checkout Redesign</h3>
+              <p>Streamlined a 5-step CAD merchant checkout into a single mobile-first flow with Apple Pay and instant receipt sharing.</p>
+            </div>
+            <div class="tags"><span>Fintech</span><span>Design Systems</span><span>A/B Testing</span></div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-banner cb-2">
+            <small>CareBridge Health · SaaS</small>
+            <div class="metric">-42% Drop-Off</div>
+          </div>
+          <div class="case-body">
+            <div>
+              <h3>CareBridge Patient Onboarding</h3>
+              <p>Redesigned clinic intake &amp; direct insurance capture for 120+ Canadian wellness clinics across web and tablet.</p>
+            </div>
+            <div class="tags"><span>Healthcare</span><span>UX Research</span><span>WCAG AA</span></div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-banner cb-3">
+            <small>TransitMate · Consumer Mobile</small>
+            <div class="metric">4.8★ App Rating</div>
+          </div>
+          <div class="case-body">
+            <div>
+              <h3>TransitMate Commuter App</h3>
+              <p>Crafted real-time TTC &amp; GO Transit delay alerts and glanceable home-screen widgets for 85,000+ daily commuters.</p>
+            </div>
+            <div class="tags"><span>Mobile iOS</span><span>Prototyping</span><span>Design Ops</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-head">
+        <span class="kicker">Career Track</span>
+        <h2>Experience &amp; Core Capabilities</h2>
+      </div>
+      <div class="split-2">
+        <div class="timeline">
+          <div class="role">
+            <div>
+              <strong>Senior Product Designer · NorthPay Canada</strong>
+              <span>Led checkout &amp; merchant analytics across web and iOS for 18,000+ SMBs.</span>
+            </div>
+            <span class="role-date">2023 – Present</span>
+          </div>
+          <div class="role">
+            <div>
+              <strong>Product Designer · CareBridge Health</strong>
+              <span>Owned patient booking flows and built a 60-component accessible Figma library.</span>
+            </div>
+            <span class="role-date">2020 – 2023</span>
+          </div>
+          <div class="role">
+            <div>
+              <strong>UX Designer · Maple Digital Studio</strong>
+              <span>Shipped responsive websites and SaaS dashboards for Canadian startups.</span>
+            </div>
+            <span class="role-date">2018 – 2020</span>
+          </div>
+        </div>
+
+        <aside class="skills-panel" id="skills">
+          <h3>Skills &amp; Certifications</h3>
+          <div class="skills-wrap">
+            <span>Figma &amp; Design Systems</span>
+            <span>UX Research</span>
+            <span>Usability Testing</span>
+            <span>Interactive Prototyping</span>
+            <span>WCAG 2.1 AA</span>
+            <span>HTML / CSS Handoff</span>
+            <span>Nielsen Norman UX</span>
+            <span>Design Ops</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="recruiter-box">
+        <div>
+          <h2>Hiring for a Senior Design Role?</h2>
+          <p>Toronto, ON · Canadian Permanent Resident · Available for full-time or contract roles.</p>
+        </div>
+        <div class="cta-row" style="margin-bottom:0;">
+          <a href="mailto:maya.patel.demo@pixelmint.ca" class="btn" style="background:#10b981; color:#fff;">Email Maya</a>
+          <a href="../index.html#careers" class="btn btn-light">Get Your Own Portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Sample Career &amp; Resume Portfolio Built by <a href="../index.html" style="color:#059669; font-weight:700;">Pixel Mint</a>
+  </footer>
+</body>
+</html>

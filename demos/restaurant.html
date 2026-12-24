@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bistro Ossington — Wood-Fired Toronto Dining &amp; Natural Wine</title>
+  <meta name="description" content="Seasonal Ontario ingredients, handmade pasta, white-oak hearth cooking, and Prince Edward County wines on Ossington Ave, Toronto." />
+  <link rel="icon" type="image/jpeg" href="../assets/pixelmint-emblem.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo-bar.css" />
+  <style>
+    :root { --bg: #120d0e; --card: #1b1315; --gold: #d6a45b; --ivory: #faf5ec; --muted: #c8b8ac; --border: rgba(214, 164, 91, 0.22); }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Source Sans 3", sans-serif; background: var(--bg); color: var(--ivory); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; line-height: 1.1; margin-top: 0; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    .nav { background: rgba(18, 13, 14, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; min-height: 76px; gap: 20px; }
+    .logo { font-family: "Playfair Display", serif; font-size: 1.55rem; font-weight: 700; }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 26px; font-size: 0.92rem; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 26px; border-radius: 999px; font-weight: 600; font-size: 0.92rem; border: 1px solid transparent; cursor: pointer; transition: transform 0.16s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold { background: var(--gold); color: #120d0e; font-weight: 700; }
+    .btn-ghost { background: rgba(255,255,255,0.06); border-color: var(--border); color: var(--ivory); }
+
+    /* Centered Candlelit Full-Bleed Hero */
+    .velvet-hero {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      padding: 80px 0;
+      background:
+        radial-gradient(circle at center, rgba(18, 13, 14, 0.45) 0%, rgba(18, 13, 14, 0.88) 100%),
+        url("../assets/demo-restaurant-hero.jpg") center / cover no-repeat;
+    }
+    .velvet-hero h1 { font-size: clamp(2.8rem, 5.5vw, 4.6rem); max-width: 17ch; margin: 0 auto 18px; }
+    .velvet-hero h1 em { font-style: italic; color: var(--gold); }
+    .velvet-hero p { max-width: 56ch; margin: 0 auto 30px; font-size: 1.1rem; color: #e8ddd3; }
+    .pill { display: inline-block; border: 1px solid var(--border); background: rgba(18, 13, 14, 0.6); color: var(--gold); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 16px; border-radius: 999px; margin-bottom: 20px; }
+    .hero-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+    /* Press Bar */
+    .press { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--card); padding: 24px 0; }
+    .press-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; text-align: center; }
+    .press strong { display: block; font-family: "Playfair Display", serif; color: var(--gold); font-size: 1.15rem; margin-bottom: 4px; }
+    .press span { font-size: 0.88rem; color: var(--muted); }
+
+    .section { padding: 86px 0; }
+    .section-alt { background: var(--card); border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .kicker { display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .head { max-width: 660px; margin: 0 auto 42px; text-align: center; }
+    .head h2 { font-size: clamp(2.1rem, 3.6vw, 3.1rem); margin-bottom: 10px; }
+    .head p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+
+    /* Chef Story */
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .story-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 34px; }
+    .story-card p { color: var(--muted); margin-bottom: 16px; }
+    .story-sig { font-family: "Playfair Display", serif; font-style: italic; color: var(--gold); font-size: 1.25rem; }
+
+    /* Menu */
+    .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .tab { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 10px 22px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .tab.active { background: var(--gold); color: #120d0e; border-color: var(--gold); }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .dish { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; display: flex; justify-content: space-between; gap: 16px; }
+    .dish h3 { font-size: 1.22rem; margin-bottom: 4px; }
+    .dish p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .price { font-weight: 700; color: var(--gold); white-space: nowrap; }
+
+    /* Private Dining */
+    .pd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .pd-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 32px; }
+    .pd-card h3 { font-size: 1.6rem; color: var(--gold); margin-bottom: 10px; }
+    .pd-card p { color: var(--muted); margin: 0 0 16px; }
+
+    /* Reserve */
+    .res-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: start; }
+    .res-box { background: var(--bg); border: 1px solid var(--border); border-radius: 22px; padding: 34px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .row label { font-size: 0.84rem; font-weight: 600; color: var(--gold); }
+    .row input, .row select { padding: 11px 14px; border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; background: var(--card); color: var(--ivory); font-family: inherit; }
+    .msg { font-size: 0.88rem; font-weight: 600; color: #6ee7b7; margin-top: 10px; min-height: 1.2em; }
+    footer { border-top: 1px solid var(--border); padding: 38px 0; font-size: 0.88rem; color: var(--muted); }
+    .f-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 900px) { .press-grid, .story-grid, .menu-grid, .pd-grid, .res-grid, .grid-2 { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="pm-demo-bar">
+    <div class="pm-demo-bar-inner">
+      <div class="pm-demo-left">
+        <span class="pm-demo-pill">Pixel Mint Live Demo · 05</span>
+        <span class="pm-demo-text">Toronto Restaurant &amp; Bistro Concept · Full-Bleed Candlelit Design</span>
+      </div>
+      <div class="pm-demo-actions">
+        <a href="../index.html#showcase" class="pm-demo-back">← All 10 Toronto Demos</a>
+        <a href="https://wa.me/14165550199?text=Hi%20Pixel%20Mint!%20I%20saw%20the%20Bistro%20Ossington%20demo%20and%20want%20a%20website%20quote." target="_blank" rel="noopener noreferrer" class="pm-demo-cta">Get Free Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo">Bistro <span>Ossington</span></a>
+      <nav class="nav-links">
+        <a href="#story">Kitchen</a>
+        <a href="#menu">Menus</a>
+        <a href="#private">Private Dining</a>
+        <a href="#reserve">Reservations</a>
+      </nav>
+      <a href="#reserve" class="btn btn-gold">Book a Table</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="velvet-hero">
+      <div class="container">
+        <span class="pill">142 Ossington Ave · Toronto</span>
+        <h1>White-Oak Fire, Handmade Pasta &amp; <em>Ontario Cellars</em>.</h1>
+        <p>An intimate neighbourhood dining room on the Ossington Strip — cooking what Norfolk County farms harvested this week, poured alongside Prince Edward County Pinot and classic cocktails.</p>
+        <div class="hero-cta">
+          <a href="#reserve" class="btn btn-gold">Reserve Your Table</a>
+          <a href="#menu" class="btn btn-ghost">Explore Evening Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="press">
+      <div class="container press-grid">
+        <div><strong>"Essential West-End Dining"</strong><span>Featured in Toronto's Best New Bistros</span></div>
+        <div><strong>★ 4.8 (680+ Reviews)</strong><span>Walk-in Marble Bar Seats Held Nightly</span></div>
+        <div><strong>100% Ontario Growers</strong><span>Niagara, Prince Edward County &amp; Norfolk Farms</span></div>
+      </div>
+    </div>
+
+    <section class="section" id="story">
+      <div class="container story-grid">
+        <div>
+          <span class="kicker">From the Kitchen</span>
+          <h2 style="font-size:clamp(2.1rem,3.4vw,3rem); margin-bottom:14px;">Built for Unhurried Toronto Evenings.</h2>
+          <p style="color:var(--muted);">
+            We love the energy of Ossington — you shouldn't have to shout over a DJ just to share a plate of truffle tagliatelle and a bottle of Gamay.
+            Our menu changes with the Ontario growing season, our pasta is rolled at 2 PM every afternoon, and our wood-fired hearth stays glowing until 11 PM.
+          </p>
+        </div>
+        <div class="story-card">
+          <p>"Start with warm grilled sourdough and whipped ricotta, order two pastas for the table, and ask our sommelier for something funky from Prince Edward County. We always save 12 seats at the marble bar for neighbourhood walk-ins."</p>
+          <span class="story-sig">— Chef Marco Bellini &amp; Team</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="menu">
+      <div class="container">
+        <div class="head">
+          <span class="kicker">Seasonal Menus</span>
+          <h2>Dinner, Weekend Brunch &amp; Cellar</h2>
+          <p>Gluten-free pasta and vegetarian tasting courses available nightly — just let your server know.</p>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-tab="dinner">Evening Dinner</button>
+          <button class="tab" data-tab="brunch">Weekend Brunch</button>
+          <button class="tab" data-tab="drinks">Cocktails &amp; Wine</button>
+          <button class="tab" data-tab="tasting">Chef's Tasting ($88)</button>
+        </div>
+        <div class="menu-grid" id="restGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="private">
+      <div class="container">
+        <div class="head">
+          <span class="kicker">Gatherings &amp; Celebrations</span>
+          <h2>Private Dining &amp; The Chef's Counter</h2>
+          <p>Host an anniversary dinner, client celebration, or intimate Toronto wedding reception without minimum-spend headaches.</p>
+        </div>
+        <div class="pd-grid">
+          <div class="pd-card">
+            <h3>The Vaulted Wine Room (Up to 16)</h3>
+            <p>Candlelit private table surrounded by 400+ Ontario and Italian bottles. Custom family-style menus starting at $85 CAD per guest.</p>
+            <a href="#reserve" style="color:var(--gold); font-weight:700;">Inquire for Private Room →</a>
+          </div>
+          <div class="pd-card">
+            <h3>Heated Courtyard Patio (May – Oct)</h3>
+            <p>String-lit cedar courtyard tucked off Ossington with infrared heaters for crisp Toronto evenings and weekend rosé brunch.</p>
+            <a href="#reserve" style="color:var(--gold); font-weight:700;">Request Patio Table →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="reserve">
+      <div class="container res-grid">
+        <div>
+          <span class="kicker">Hours &amp; Location</span>
+          <h2 style="font-size:2.4rem; margin-bottom:14px;">Join Us Tonight on Ossington</h2>
+          <p style="color:var(--muted);"><strong>142 Ossington Ave, Toronto, ON M6J 2Z7</strong><br />Between Queen St W &amp; Dundas St W (63 Ossington Bus / 501 Queen Streetcar).</p>
+          <p style="color:var(--muted); margin-top:16px;"><strong>Dinner:</strong> Tue – Sun, 5:00 PM – 11:00 PM<br /><strong>Brunch:</strong> Sat – Sun, 10:00 AM – 2:30 PM<br /><strong>Phone:</strong> (416) 555-0155</p>
+        </div>
+        <form class="res-box" id="restForm">
+          <h3 style="font-size:1.75rem; margin-bottom:16px;">Reserve Your Table</h3>
+          <div class="grid-2">
+            <div class="row"><label>Full Name</label><input type="text" placeholder="Elena Rossi" required /></div>
+            <div class="row"><label>Phone</label><input type="tel" placeholder="(416) 555-0155" required /></div>
+          </div>
+          <div class="grid-2">
+            <div class="row"><label>Party Size</label><select><option>2 Guests</option><option>4 Guests</option><option>6 Guests</option><option>Private Wine Room (8–16)</option></select></div>
+            <div class="row"><label>Seating</label><select><option>7:00 PM — Main Dining Room</option><option>8:15 PM — Main Dining Room</option><option>6:30 PM — Heated Patio</option><option>11:30 AM — Weekend Brunch</option></select></div>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;">Confirm Table Request</button>
+          <p class="msg" id="restMsg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container f-row">
+      <span><strong>Bistro Ossington</strong> · 142 Ossington Ave, Toronto, ON</span>
+      <span>Sample Restaurant Website Crafted by <a href="../index.html" style="color:#6ee7b7; font-weight:700;">Pixel Mint</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const dishes = {
+      dinner: [
+        { name: "Truffle Wild Mushroom Tagliatelle", desc: "Hand-cut egg pasta, Ontario chanterelles, aged Parmigiano.", price: "$28" },
+        { name: "Wood-Fired Ontario Ribeye (12oz)", desc: "Herb compound butter, roasted fingerlings, charred broccolini.", price: "$49" },
+        { name: "Niagara Peach & Burrata", desc: "Heirloom tomatoes, basil oil, charred sourdough.", price: "$22" },
+        { name: "Pan-Seared Atlantic Halibut", desc: "Saffron fennel broth, baby clams, crispy leeks.", price: "$41" },
+        { name: "Cacio e Pepe Tonnarelli", desc: "Cracked Tellicherry pepper, 24-month Pecorino Romano.", price: "$24" },
+        { name: "Burnt Basque Cheesecake", desc: "Ontario sour cherry compote & whipped mascarpone.", price: "$14" }
+      ],
+      brunch: [
+        { name: "Smoked Salmon Brioche Benedict", desc: "Soft-poached farm eggs, yuzu hollandaise, crispy capers.", price: "$24" },
+        { name: "Ricotta Lemon Pancakes", desc: "Pure Ontario maple syrup, macerated berries.", price: "$19" },
+        { name: "Hanger Steak & Eggs Skillet", desc: "Chimichurri, rosemary crushed potatoes, sourdough toast.", price: "$31" },
+        { name: "Shakshuka Baked Eggs", desc: "Spiced San Marzano tomatoes, feta, wood-fired flatbread.", price: "$21" }
+      ],
+      drinks: [
+        { name: "Ossington Smoked Negroni", desc: "Small-batch Ontario gin, Campari, sweet vermouth, torched orange.", price: "$17" },
+        { name: "Prince Edward County Pinot Noir", desc: "Cool-climate limestone estate, bright cherry & spice (6oz).", price: "$18" },
+        { name: "Espresso Martini", desc: "Freshly pulled espresso, vodka, house vanilla.", price: "$18" },
+        { name: "Blood Orange Botanical Spritz (0%)", desc: "Zero-proof Italian bitter, fresh blood orange, soda.", price: "$12" }
+      ],
+      tasting: [
+        { name: "Course 1 · Hearth Sourdough & Crudo", desc: "Whipped ricotta, olive oil & Atlantic scallop crudo.", price: "Included" },
+        { name: "Course 2 · Handmade Pasta Flight", desc: "Chef's choice of two seasonal pastas served family style.", price: "Included" },
+        { name: "Course 3 · Wood-Fired Main", desc: "Choice of Ontario Ribeye, Halibut, or Charred Maitake.", price: "Included" },
+        { name: "Course 4 · Tiramisu or Basque Cake", desc: "Optional Ontario wine pairing +$48 CAD per guest.", price: "$88 / guest" }
+      ]
+    };
+    const g = document.getElementById("restGrid");
+    const render = (k) => { g.innerHTML = dishes[k].map((d) => `<div class="dish"><div><h3>${d.name}</h3><p>${d.desc}</p></div><div class="price">${d.price}</div></div>`).join(""); };
+    render("dinner");
+    document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active"); render(b.dataset.tab);
+    }));
+    document.getElementById("restForm").addEventListener("submit", (e) => {
+      e.preventDefault(); document.getElementById("restMsg").textContent = "Demo reservation received! On a live restaurant site, this connects straight to OpenTable, Resy, or WhatsApp.";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hearth &amp; Flour — Queen West Sourdough Bakehouse &amp; Café, Toronto</title>
+  <meta name="description" content="Naturally leavened Ontario sourdough, French-butter viennoiserie, and small-batch espresso on Queen St W, Toronto." />
+  <link rel="icon" type="image/jpeg" href="../assets/pixelmint-emblem.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo-bar.css" />
+  <style>
+    :root {
+      --espresso: #21120b;
+      --cocoa: #4e3224;
+      --oat: #f7f1e7;
+      --cream: #fcf9f4;
+      --paper: #ffffff;
+      --terracotta: #b55432;
+      --sage: #275d45;
+      --border: #e7dbc9;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "DM Sans", sans-serif; background: var(--cream); color: var(--espresso); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4 { font-family: "Fraunces", Georgia, serif; line-height: 1.12; letter-spacing: -0.02em; margin-top: 0; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+
+    /* Nav */
+    .nav { background: rgba(252, 249, 244, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; min-height: 76px; gap: 20px; }
+    .brand { font-family: "Fraunces", serif; font-size: 1.55rem; font-weight: 700; }
+    .brand em { color: var(--terracotta); font-style: italic; }
+    .nav-links { display: flex; gap: 28px; font-size: 0.92rem; font-weight: 500; color: var(--cocoa); }
+    .nav-links a:hover { color: var(--espresso); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; border-radius: 999px; font-weight: 600; font-size: 0.92rem; border: 1px solid transparent; cursor: pointer; transition: transform 0.18s ease, background 0.18s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-sage { background: var(--sage); color: #fff; }
+    .btn-sage:hover { background: #1d4936; }
+    .btn-light { background: rgba(255, 255, 255, 0.92); color: var(--espresso); }
+    .btn-outline { background: transparent; border-color: var(--espresso); color: var(--espresso); }
+
+    /* Magazine Cover Full-Bleed Hero */
+    .cover-hero {
+      position: relative;
+      min-height: 76vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 64px 0 56px;
+      background:
+        linear-gradient(180deg, rgba(33, 18, 11, 0.22) 0%, rgba(33, 18, 11, 0.78) 100%),
+        url("../assets/demo-cafe-hero.jpg") center / cover no-repeat;
+      color: #fcf9f4;
+    }
+    .cover-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: end; }
+    .eyebrow { display: inline-block; background: rgba(252, 249, 244, 0.16); backdrop-filter: blur(8px); border: 1px solid rgba(252, 249, 244, 0.3); padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 18px; }
+    .cover-hero h1 { font-size: clamp(2.6rem, 5.2vw, 4.4rem); color: #fff; margin-bottom: 16px; font-weight: 700; }
+    .cover-hero h1 em { font-style: italic; color: #f6d5a9; }
+    .cover-lead { font-size: 1.1rem; color: #efe5d8; max-width: 54ch; margin: 0 0 28px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hours-glass {
+      background: rgba(33, 18, 11, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(252, 249, 244, 0.2);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .hours-glass h3 { color: #f6d5a9; font-size: 1.15rem; margin-bottom: 12px; }
+    .hours-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 0.88rem; }
+    .hours-row:last-child { border-bottom: 0; }
+
+    /* Sections */
+    .section { padding: 88px 0; }
+    .section-oat { background: var(--oat); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-white { background: var(--paper); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .kicker { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 10px; }
+    .section-head { max-width: 680px; margin-bottom: 42px; }
+    .section-head.center { margin: 0 auto 44px; text-align: center; }
+    .section-head h2 { font-size: clamp(2rem, 3.5vw, 2.9rem); margin-bottom: 12px; }
+    .section-head p { margin: 0; color: var(--cocoa); font-size: 1.02rem; }
+
+    /* Story Manifesto */
+    .story-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 52px; align-items: center; }
+    .story-quote { font-family: "Fraunces", serif; font-size: 1.55rem; font-style: italic; color: var(--espresso); border-left: 3px solid var(--terracotta); padding-left: 22px; margin: 26px 0; }
+    .provenance-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .prov-card { background: var(--paper); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .prov-card strong { display: block; font-family: "Fraunces", serif; font-size: 1.15rem; margin-bottom: 6px; }
+    .prov-card span { font-size: 0.88rem; color: var(--cocoa); }
+
+    /* Oven Schedule */
+    .oven-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .oven-slot { background: var(--paper); border: 1px solid var(--border); border-radius: 18px; padding: 24px; position: relative; }
+    .oven-time { display: inline-block; background: #f3e4d2; color: var(--terracotta); font-weight: 700; font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+    .oven-slot h3 { font-size: 1.2rem; margin-bottom: 6px; }
+    .oven-slot p { margin: 0; font-size: 0.88rem; color: var(--cocoa); }
+
+    /* Menu */
+    .menu-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .menu-tab { background: var(--cream); border: 1px solid var(--border); color: var(--cocoa); padding: 10px 22px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .menu-tab.active { background: var(--espresso); color: #fff; border-color: var(--espresso); }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .menu-item { background: var(--cream); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; display: flex; justify-content: space-between; gap: 16px; }
+    .menu-item h3 { font-size: 1.15rem; margin-bottom: 5px; }
+    .menu-item p { margin: 0; font-size: 0.9rem; color: var(--cocoa); }
+    .menu-price { font-weight: 700; color: var(--terracotta); white-space: nowrap; font-size: 1rem; }
+    .diet { display: inline-block; font-size: 0.68rem; font-weight: 700; background: #e3f1ea; color: var(--sage); padding: 2px 7px; border-radius: 999px; margin-left: 6px; font-family: "DM Sans", sans-serif; }
+
+    /* Catering Tiers */
+    .catering-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-bottom: 44px; }
+    .cat-card { background: var(--paper); border: 1px solid var(--border); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .cat-price { font-family: "Fraunces", serif; font-size: 1.65rem; font-weight: 700; color: var(--sage); margin: 8px 0 12px; }
+    .cat-card ul { padding-left: 18px; margin: 0 0 20px; color: var(--cocoa); font-size: 0.92rem; }
+    .cat-card li { margin-bottom: 6px; }
+
+    /* Reviews */
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .rev { background: var(--paper); border: 1px solid var(--border); border-radius: 18px; padding: 26px; }
+    .stars { color: #d97706; letter-spacing: 2px; margin-bottom: 10px; }
+    .rev p { margin: 0 0 14px; font-size: 0.94rem; color: var(--cocoa); }
+    .rev strong { font-size: 0.86rem; color: var(--espresso); }
+
+    /* Visit & Order */
+    .visit-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 40px; align-items: start; }
+    .visit-box { background: var(--espresso); color: #efe5d8; border-radius: 24px; padding: 34px; }
+    .visit-box h3 { color: #fff; font-size: 1.6rem; margin-bottom: 14px; }
+    .visit-box p { color: #d9c8b4; font-size: 0.95rem; }
+    .transit-pill { display: inline-block; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; margin: 6px 6px 0 0; }
+
+    .form-card { background: var(--paper); border: 1px solid var(--border); border-radius: 24px; padding: 34px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 0.85rem; font-weight: 600; }
+    .field input, .field select, .field textarea { padding: 11px 14px; border: 1px solid #d9cbb7; border-radius: 10px; font-family: inherit; font-size: 0.94rem; }
+    .note { font-size: 0.88rem; color: var(--sage); font-weight: 600; margin-top: 10px; min-height: 1.2em; }
+
+    footer { background: var(--espresso); color: #d9c8b4; padding: 40px 0; font-size: 0.88rem; }
+    .f-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+
+    @media (max-width: 920px) {
+      .cover-grid, .story-grid, .oven-strip, .menu-grid, .catering-grid, .reviews-grid, .visit-grid, .provenance-list { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pm-demo-bar">
+    <div class="pm-demo-bar-inner">
+      <div class="pm-demo-left">
+        <span class="pm-demo-pill">Pixel Mint Live Demo · 01</span>
+        <span class="pm-demo-text">Toronto Café &amp; Bakery Concept · Ready for your shop in 5–10 business days</span>
+      </div>
+      <div class="pm-demo-actions">
+        <a href="../index.html#showcase" class="pm-demo-back">← All 10 Toronto Demos</a>
+        <a href="https://wa.me/14165550199?text=Hi%20Pixel%20Mint!%20I%20loved%20the%20Hearth%20%26%20Flour%20bakery%20demo%20and%20want%20a%20quote%20for%20my%20business." target="_blank" rel="noopener noreferrer" class="pm-demo-cta">Get Free Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">Hearth <em>&amp;</em> Flour</a>
+      <nav class="nav-links">
+        <a href="#story">Our Flour</a>
+        <a href="#schedule">Oven Schedule</a>
+        <a href="#menu">Daily Menu</a>
+        <a href="#catering">Office Catering</a>
+        <a href="#visit">Visit Us</a>
+      </nav>
+      <a href="#visit" class="btn btn-sage">Pre-Order Box</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Full-bleed Magazine Cover Hero -->
+    <section class="cover-hero">
+      <div class="container cover-grid">
+        <div>
+          <span class="eyebrow">642 Queen St W · Trinity-Bellwoods, Toronto</span>
+          <h1>Slow-Fermented Sourdough &amp; <em>Warm Morning Butter</em>.</h1>
+          <p class="cover-lead">
+            Every loaf starts 36 hours before you walk through our door — stone-milled Ontario red fife,
+            cultured butter croissants laminated by hand, and single-origin espresso pulled right off the 501 streetcar line.
+          </p>
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-light">Browse Today's Menu</a>
+            <a href="#catering" class="btn btn-sage">Toronto Office Catering</a>
+          </div>
+        </div>
+        <aside class="hours-glass">
+          <h3>Baked Fresh Daily</h3>
+          <div class="hours-row"><span>Mon – Fri</span><strong>7:00 AM – 4:00 PM</strong></div>
+          <div class="hours-row"><span>Sat – Sun</span><strong>7:30 AM – 5:00 PM</strong></div>
+          <div class="hours-row"><span>Google Rating</span><strong>★ 4.9 (420+ Reviews)</strong></div>
+          <div class="hours-row"><span>Pre-Order Line</span><strong>(416) 555-0142</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Our Story & Ontario Provenance -->
+    <section class="section" id="story">
+      <div class="container story-grid">
+        <div>
+          <span class="kicker">Why We Wake Up At 3:30 AM</span>
+          <h2>Real Bread Takes Time, Patience, and Ontario Grain.</h2>
+          <p style="color:var(--cocoa);">
+            We opened Hearth &amp; Flour on Queen West with one stubborn rule: no commercial yeast shortcuts,
+            no frozen doughs, and no mystery ingredients. When you tear into a warm country boule at 9 AM,
+            you're tasting wheat grown two hours west of Toronto and fermented slowly overnight for flavour
+            and easy digestibility.
+          </p>
+          <blockquote class="story-quote">
+            "The kind of neighbourhood bakery where the barista remembers your oat flat white before you even finish folding your umbrella."
+          </blockquote>
+          <p style="color:var(--cocoa); margin-bottom:0;">
+            Whether you're grabbing a cardamom bun on your walk to the park or picking up three pastry boxes for a King West team meeting, everything comes off our stone deck ovens the same morning.
+          </p>
+        </div>
+
+        <div class="provenance-list">
+          <div class="prov-card">
+            <strong>Stone-Milled Ontario Wheat</strong>
+            <span>Freshly milled organic Red Fife and heritage rye sourced directly from Huron County growers.</span>
+          </div>
+          <div class="prov-card">
+            <strong>84% Cultured Butter</strong>
+            <span>Three-day cold lamination creates shattering honeycomb layers in every croissant and pain au chocolat.</span>
+          </div>
+          <div class="prov-card">
+            <strong>Seasonal Niagara Fruit</strong>
+            <span>Summer peaches, wild Ontario blueberries, and autumn Honeycrisp apples folded into daily galettes.</span>
+          </div>
+          <div class="prov-card">
+            <strong>Small-Batch Roasted</strong>
+            <span>Our house espresso is roasted right in Toronto's east end — balanced chocolate notes with zero bitterness.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Oven Schedule -->
+    <section class="section section-oat" id="schedule">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">Catch It Warm</span>
+          <h2>What Comes Out of the Oven &amp; When</h2>
+          <p>Locals time their coffee run to these four bakes. Want a whole loaf held aside? Call before 10 AM and we'll tuck it behind the counter with your name on it.</p>
+        </div>
+        <div class="oven-strip">
+          <div class="oven-slot">
+            <span class="oven-time">7:00 AM</span>
+            <h3>Viennoiserie &amp; Espresso</h3>
+            <p>Butter croissants, twice-baked almond, cardamom morning buns, and flaky sausage rolls hit the counter steaming.</p>
+          </div>
+          <div class="oven-slot">
+            <span class="oven-time">9:00 AM</span>
+            <h3>Country Sourdough</h3>
+            <p>Our signature 36-hour boules, seeded heritage rye, and roasted garlic &amp; rosemary loaves cool on the rack.</p>
+          </div>
+          <div class="oven-slot">
+            <span class="oven-time">11:30 AM</span>
+            <h3>Lunch Focaccia &amp; Sandwiches</h3>
+            <p>Olive oil sea-salt focaccia sliced thick for mortadella pistachio, roasted squash, and grilled halloumi sandwiches.</p>
+          </div>
+          <div class="oven-slot">
+            <span class="oven-time">2:00 PM</span>
+            <h3>Afternoon Cookies &amp; Tarts</h3>
+            <p>Brown-butter sea-salt chocolate chip cookies and seasonal fruit galettes for the 3 PM slump.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Menu -->
+    <section class="section section-white" id="menu">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">Daily Bakehouse Menu</span>
+          <h2>Crafted From Scratch Every Morning</h2>
+          <p>All prices in CAD. Oat and almond milk available at no awkward lecture — just good coffee.</p>
+        </div>
+        <div class="menu-tabs" role="tablist">
+          <button class="menu-tab active" data-cat="pastries">Morning Pastries</button>
+          <button class="menu-tab" data-cat="breads">Sourdough Loaves</button>
+          <button class="menu-tab" data-cat="lunch">Focaccia &amp; Lunch</button>
+          <button class="menu-tab" data-cat="coffee">Espresso Bar</button>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- Office Catering -->
+    <section class="section section-oat" id="catering">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">Toronto Office &amp; Studio Catering</span>
+          <h2>Show Up to the Meeting With the Good Croissants.</h2>
+          <p>We deliver warm pastry boxes and hot coffee totes across Queen West, King West, Liberty Village, and the Financial District. Order by 2 PM for next-morning pickup or courier.</p>
+        </div>
+        <div class="catering-grid">
+          <div class="cat-card">
+            <div>
+              <h3>The Studio Dozen</h3>
+              <div class="cat-price">$58 CAD</div>
+              <ul>
+                <li>12 assorted butter, almond &amp; chocolate croissants</li>
+                <li>Includes 3 vegan cardamom buns on request</li>
+                <li>Packed in kraft boxes with napkins</li>
+              </ul>
+            </div>
+            <a href="#visit" class="btn btn-outline">Reserve Studio Dozen</a>
+          </div>
+          <div class="cat-card" style="border:2px solid var(--sage);">
+            <div>
+              <h3>Team Morning Bundle (12–15)</h3>
+              <div class="cat-price">$145 CAD</div>
+              <ul>
+                <li>24 mixed morning pastries &amp; seasonal galettes</li>
+                <li>2 hot insulated coffee totes (20 cups)</li>
+                <li>Whole milk, barista oat milk, cups &amp; lids</li>
+              </ul>
+            </div>
+            <a href="#visit" class="btn btn-sage">Book Team Bundle</a>
+          </div>
+          <div class="cat-card">
+            <div>
+              <h3>Lunch Sandwich Platter</h3>
+              <div class="cat-price">$168 CAD</div>
+              <ul>
+                <li>16 half-sandwiches on house rosemary focaccia</li>
+                <li>Mix of mortadella, turkey pesto &amp; roasted veg</li>
+                <li>12 brown-butter chocolate chip cookies</li>
+              </ul>
+            </div>
+            <a href="#visit" class="btn btn-outline">Order Lunch Platter</a>
+          </div>
+        </div>
+
+        <!-- Neighbourhood Reviews -->
+        <div class="reviews-grid">
+          <div class="rev">
+            <div class="stars">★★★★★</div>
+            <p>"Moved to Queen West two years ago and this place single-handedly ruined grocery-store bread for me. The country boule still crackles on day two."</p>
+            <strong>— Jordan M., Trinity-Bellwoods</strong>
+          </div>
+          <div class="rev">
+            <div class="stars">★★★★★</div>
+            <p>"Ordered the Team Morning Bundle for a client workshop on Spadina. Everything arrived warm at 8:15 AM sharp and our clients asked where the almond croissants came from."</p>
+            <strong>— Priya S., Creative Director</strong>
+          </div>
+          <div class="rev">
+            <div class="stars">★★★★★</div>
+            <p>"Zero pretension, genuinely kind staff, and the Maple Oat Latte actually tastes like real Quebec maple instead of sugary syrup."</p>
+            <strong>— Liam D., Local Guide</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit & Pre-Order -->
+    <section class="section" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-box">
+          <h3>Find Us on Queen West</h3>
+          <p><strong>642 Queen St W, Toronto, ON M6J 1E4</strong><br />Two doors east of Bathurst, right across from the sunny side of the street.</p>
+          <p>Steps from Trinity-Bellwoods Park — grab a latte and a warm galette before your morning walk.</p>
+          <div style="margin:18px 0 24px;">
+            <span class="transit-pill">501 Queen Streetcar (Bathurst Stop)</span>
+            <span class="transit-pill">Bike Share Dock Outside</span>
+            <span class="transit-pill">Dog-Friendly Front Window</span>
+          </div>
+          <p style="margin:0; font-size:0.9rem;">Need a loaf held today? Call <strong>(416) 555-0142</strong> or message us on WhatsApp.</p>
+        </div>
+
+        <form class="form-card" id="cateringForm">
+          <h3>Pre-Order Loaves or Book Catering</h3>
+          <p style="color:var(--cocoa); font-size:0.92rem; margin-top:0;">Send your pickup time or delivery neighbourhood and we'll confirm quickly.</p>
+          <div class="field"><label for="cname">Your Name</label><input id="cname" type="text" placeholder="Alex Chen" required /></div>
+          <div class="field"><label for="cphone">Phone or WhatsApp</label><input id="cphone" type="tel" placeholder="(416) 555-0190" required /></div>
+          <div class="field">
+            <label for="cbox">What Can We Bake For You?</label>
+            <select id="cbox">
+              <option>The Studio Dozen ($58 CAD)</option>
+              <option>Team Morning Bundle — 24 pcs + Coffee ($145 CAD)</option>
+              <option>Lunch Focaccia Sandwich Platter ($168 CAD)</option>
+              <option>Hold Weekend Sourdough Loaves</option>
+            </select>
+          </div>
+          <div class="field"><label for="cnotes">Pickup Date / Dietary Notes</label><textarea id="cnotes" rows="2" placeholder="e.g., Friday 8:30 AM, 4 vegan pastries please"></textarea></div>
+          <button type="submit" class="btn btn-sage" style="width:100%;">Send Pre-Order Request</button>
+          <p class="note" id="cateringMsg"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container f-row">
+      <span><strong>Hearth &amp; Flour Bakehouse</strong> · 642 Queen St W, Toronto, ON · Open Daily</span>
+      <span>Sample Bakery Website Crafted by <a href="../index.html" style="color:#6ee7b7; font-weight:700;">Pixel Mint</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const menuData = {
+      pastries: [
+        { name: "Classic Butter Croissant", desc: "Three-day laminated French-style cultured butter dough, flaky golden shell.", price: "$4.75", tag: "" },
+        { name: "Twice-Baked Almond Croissant", desc: "Soaked in orange-blossom syrup, filled with house almond frangipane.", price: "$6.25", tag: "" },
+        { name: "Cardamom Morning Bun", desc: "Freshly cracked green cardamom pods, orange zest & demerara crunch.", price: "$5.25", tag: "V" },
+        { name: "Niagara Fruit Galette", desc: "Rotating Ontario orchard fruit folded into buckwheat butter pastry.", price: "$5.95", tag: "GF" },
+        { name: "Pain au Chocolat", desc: "Two batons of 70% dark Valrhona chocolate wrapped in crisp pastry.", price: "$5.50", tag: "" },
+        { name: "Everything Cheddar Croissant", desc: "Aged Ontario white cheddar & toasted everything bagel spice.", price: "$5.75", tag: "" }
+      ],
+      breads: [
+        { name: "Country Sourdough Boule", desc: "36-hour cold fermentation, stone-milled Huron County wheat.", price: "$9.50", tag: "V" },
+        { name: "Roasted Garlic & Rosemary", desc: "Sweet confit garlic cloves & fresh rosemary folded into hearth dough.", price: "$10.50", tag: "V" },
+        { name: "Seeded Heritage Rye", desc: "Toasted flax, sesame, pumpkin & sunflower seeds inside and out.", price: "$10.00", tag: "V" },
+        { name: "Cinnamon Walnut Batard", desc: "Warm Ceylon cinnamon swirl and toasted Ontario walnuts for morning toast.", price: "$11.00", tag: "" }
+      ],
+      lunch: [
+        { name: "Mortadella & Pistachio Focaccia", desc: "Whipped ricotta, pistachio pesto, arugula on warm rosemary focaccia.", price: "$13.50", tag: "" },
+        { name: "Roasted Squash & Burrata", desc: "Maple-roasted Ontario squash, creamy burrata, pumpkin seed dukkah.", price: "$13.00", tag: "V" },
+        { name: "Smoked Turkey & Apple Brie", desc: "Crisp Ontario Honeycrisp apple, melted brie, grainy Dijon.", price: "$14.00", tag: "" },
+        { name: "Tomato Soup & Sourdough Toast", desc: "Slow-roasted tomato basil soup with thick buttered country sourdough.", price: "$11.50", tag: "V" }
+      ],
+      coffee: [
+        { name: "House Flat White", desc: "Double espresso pulled with velvety microfoam.", price: "$4.95", tag: "" },
+        { name: "Quebec Maple Oat Latte", desc: "Pure amber maple syrup & steamed barista oat milk.", price: "$6.00", tag: "V" },
+        { name: "Cold Brew Citrus Tonic", desc: "18-hour single-origin cold brew over crisp tonic & orange peel.", price: "$5.75", tag: "V" },
+        { name: "Uji Matcha Latte", desc: "Ceremonial stone-ground matcha hand-whisked to order.", price: "$6.25", tag: "GF" }
+      ]
+    };
+    const grid = document.getElementById("menuGrid");
+    const render = (c) => {
+      grid.innerHTML = menuData[c].map((i) => `
+        <div class="menu-item">
+          <div><h3>${i.name}${i.tag ? `<span class="diet">${i.tag}</span>` : ""}</h3><p>${i.desc}</p></div>
+          <div class="menu-price">${i.price}</div>
+        </div>`).join("");
+    };
+    render("pastries");
+    document.querySelectorAll(".menu-tab").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".menu-tab").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active"); render(b.dataset.cat);
+    }));
+    document.getElementById("cateringForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("cateringMsg").textContent = "Demo pre-order sent! On your real bakery site, this pings your WhatsApp or inbox instantly.";
+    });
+  </script>
+</body>
+</html>
